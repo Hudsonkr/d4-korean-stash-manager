@@ -29,6 +29,8 @@ class LocalKoreanOCR:
         self._cache: OrderedDict[str, JudgmentResult] = OrderedDict()
         self._cache_max = cache_max_entries
         self.last_line_confidences: List[float] = []
+        self.last_ocr_input: np.ndarray | None = None
+        self.last_ocr_detail: List[dict] = []
 
     def get_cached(self, img_hash: str) -> JudgmentResult | None:
         if img_hash in self._cache:
@@ -55,16 +57,19 @@ class LocalKoreanOCR:
         # 대비 향상을 위해 가벼운 샤프닝/리사이즈 없이 원본 또는 1.2x 업스케일
         if img.shape[1] < 400:
             img = cv2.resize(img, None, fx=1.25, fy=1.25, interpolation=cv2.INTER_CUBIC)
+        self.last_ocr_input = img.copy()
 
         result, _ = self._ocr(img)
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
 
         if not result:
             self.last_line_confidences = []
+            self.last_ocr_detail = []
             return [], 0.0, elapsed_ms
 
         lines: List[str] = []
         scores: List[float] = []
+        details: List[dict] = []
         for item in sorted(result, key=lambda r: (min(p[1] for p in r[0]), min(p[0] for p in r[0]))):
             # RapidOCR item: [box, text, confidence]
             if len(item) >= 3:
@@ -73,7 +78,9 @@ class LocalKoreanOCR:
                 if text:
                     lines.append(text)
                     scores.append(conf)
+                    details.append({"box": item[0], "text": text, "confidence": round(conf, 4)})
 
         self.last_line_confidences = scores
+        self.last_ocr_detail = details
         avg_conf = sum(scores) / len(scores) if scores else 0.0
         return lines, avg_conf, elapsed_ms

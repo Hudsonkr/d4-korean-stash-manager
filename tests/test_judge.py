@@ -69,7 +69,7 @@ def test_dot_one_primary_is_keep():
 def test_crit_only_is_not_keep():
     engine = StashJudgeEngine(PROFILE)
     item = parse_korean_tooltip(["장비 이름", "전설 반지", "아이템 위력 800",
-                                "+10% 극대화 확률", "+50% 극대화 피해"], 0.95)
+                                "+10% 극대화 확률", "+50% 극대화 피해", "+15% 가시 피해"], 0.95)
     assert engine.judge(item).color == JudgmentColor.JUNK
 
 

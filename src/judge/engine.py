@@ -16,8 +16,10 @@ def _norm(text: str) -> str:
 
 
 def _affix_key(text: str) -> str:
-    # Remove numeric values but not words, so similar unrelated affixes do not match.
+    # 괄호 안의 범위([125-149]), 강인함((강인함-10.9%)) 및 수치를 제거해 순수 한글 옵션명만 추출
     text = unicodedata.normalize("NFKC", text)
+    text = re.sub(r"\[[^\]]*\]?", "", text)
+    text = re.sub(r"\([^)]*\)?", "", text)
     text = re.sub(r"[+\-]?\d+(?:[.,]\d+)?\s*%?\s*[x×]?", "", text)
     return _norm(text).strip("+-×%.,~–")
 
@@ -62,9 +64,9 @@ class StashJudgeEngine:
 
         targets = {_affix_key(t): t for t in slots[tooltip.slot]}
         primary = {_affix_key(t) for t in self.profile.get("primary_affixes", {}).get(tooltip.slot, [])}
-        keys = {_affix_key(a) for a in tooltip.affixes}
-        matched = [label for key, label in targets.items() if key in keys]
-        primary_hit = bool(primary & keys)
+        keys = {_affix_key(a) for a in tooltip.affixes if _affix_key(a)}
+        matched = [label for key, label in targets.items() if any(key in k or k in key for k in keys)]
+        primary_hit = any(pk in k or k in pk for pk in primary for k in keys)
         matched_str = " + ".join(matched[:3]) if matched else ""
 
         if (primary_hit and len(matched) >= 2 and tooltip.greater_affixes >= 1) or len(matched) >= 3:
@@ -76,11 +78,11 @@ class StashJudgeEngine:
         if aspect and any(aspect == _norm(n) for n in self.profile.get("core_aspects", [])):
             return result(JudgmentColor.ASPECT, f"위상: {tooltip.aspect_name}", matched, 60)
 
-        if len(tooltip.affixes) >= 2:
+        if len(tooltip.affixes) >= 3 and tooltip.rarity in ("전설", "희귀", "마법", "일반") and not tooltip.is_ancestral:
             return result(
                 JudgmentColor.JUNK,
                 "폐품후보: 핵심 옵션 없음, 보호 대상 없음, 모든 옵션 인식 완료",
                 matched,
                 20.0,
             )
-        return result(JudgmentColor.REVIEW, "확인필요: 옵션 인식 수 부족", matched)
+        return result(JudgmentColor.REVIEW, "확인필요: 판정 근거 불충분", matched)

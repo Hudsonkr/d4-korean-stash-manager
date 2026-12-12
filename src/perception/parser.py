@@ -35,7 +35,13 @@ def parse_korean_tooltip(
     if not lines:
         return tooltip
 
-    tooltip.name = lines[0]
+    for line in lines[:4]:
+        s = line.strip()
+        if s and not re.match(r"^(?:탭\s*편집|궤짝\s*\d*|더|품|\d+)$", s):
+            tooltip.name = s
+            break
+    if not tooltip.name:
+        tooltip.name = lines[0]
 
     # 등급 및 부위 탐지
     header_blob = " ".join(lines[:5])

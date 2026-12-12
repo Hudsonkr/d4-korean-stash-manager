@@ -33,10 +33,11 @@ def compute_image_hash(img: np.ndarray) -> str:
 class ScreenCapturer:
     """게임 화면에서 마우스오버 툴팁 후보 영역을 캡처한다."""
 
-    def __init__(self, roi_width: int = 460, roi_height: int = 720) -> None:
+    def __init__(self, roi_width: int = 480, roi_height: int = 960) -> None:
         self.roi_width = roi_width
         self.roi_height = roi_height
         self._sct = None
+        self.last_roi_raw: Optional[np.ndarray] = None
 
     def capture_tooltip_roi(self, cursor_xy: Optional[Tuple[int, int]] = None) -> Tuple[Optional[np.ndarray], Tuple[int, int]]:
         """커서 좌측 또는 우측의 툴팁 예상 영역을 캡처한다."""
@@ -60,7 +61,7 @@ class ScreenCapturer:
         right_left = min(mon_l + mon_w - width, cx + 16)
         left_left = max(mon_l, cx - width - 12)
         order = [left_left, right_left] if (cx - mon_l > mon_w * 0.55) else [right_left, left_left]
-        top = max(mon_t, min(mon_t + mon_h - height, cy - height // 3))
+        top = max(mon_t, min(mon_t + mon_h - height, cy - height // 2))
 
         for cand_left in order:
             region = {
@@ -72,6 +73,7 @@ class ScreenCapturer:
             raw = self._sct.grab(region)
             img = np.array(raw, dtype=np.uint8)[:, :, :3]
             if self.has_tooltip_box(img):
+                self.last_roi_raw = img.copy()
                 return self.crop_tooltip_box(img), (cx, cy)
 
         return None, (cx, cy)

@@ -1,6 +1,7 @@
 # 애플리케이션 진입점 및 백그라운드 감시 루프
 from __future__ import annotations
 
+import logging
 import sys
 import time
 from pathlib import Path
@@ -9,14 +10,16 @@ from PyQt6.QtCore import QThread, pyqtSignal
 from PyQt6.QtWidgets import QApplication, QMessageBox
 
 from src.config import load_config
+from src.diagnostics import DiagnosticRecorder
 from src.judge.engine import StashJudgeEngine
 from src.models.item import JudgmentResult
-from src.perception.capture import ScreenCapturer, compute_image_hash
+from src.perception.capture import ScreenCapturer, compute_image_hash, get_cursor_pos
 from src.perception.ocr_engine import LocalKoreanOCR
 from src.perception.parser import parse_korean_tooltip
 from src.ui.main_window import MainWindow
 from src.ui.overlay import ClickThroughOverlay
 from src.updater import ProfileUpdater
+from src.version_info import BUILD_TIMESTAMP, GIT_COMMIT, OCR_MODEL_VERSION, PROFILE_VERSION
 
 
 def resource_path(rel_path: str) -> Path:
@@ -39,6 +42,7 @@ class MonitorWorker(QThread):
         self.capturer = ScreenCapturer()
         self.ocr = LocalKoreanOCR()
         self.judge = StashJudgeEngine(profile_path, min_confidence=min_conf)
+        self.diag = DiagnosticRecorder()
         self._last_hash = ""
 
     def set_active(self, active: bool) -> None:
@@ -88,6 +92,13 @@ class MonitorWorker(QThread):
                 time.sleep(self.poll_ms / 1000.0)
                 continue
 
+            # OCR 실행 중 마우스가 다른 장비로 이동했으면 이전 결과 폐기
+            nx, ny = get_cursor_pos()
+            if abs(nx - cx) > 24 or abs(ny - cy) > 24:
+                self._last_hash = ""
+                self.judgment_cleared.emit()
+                continue
+
             tooltip = parse_korean_tooltip(
                 lines,
                 conf,
@@ -95,6 +106,26 @@ class MonitorWorker(QThread):
                 line_confidences=self.ocr.last_line_confidences,
             )
             result: JudgmentResult = self.judge.judge(tooltip)
+            self.diag.record(
+                img_hash=img_hash,
+                roi_raw=self.capturer.last_roi_raw if self.capturer.last_roi_raw is not None else img,
+                tooltip_crop=img,
+                ocr_input=self.ocr.last_ocr_input if self.ocr.last_ocr_input is not None else img,
+                ocr_detail=self.ocr.last_ocr_detail,
+                tooltip=tooltip,
+                result=result,
+            )
+            logging.info(
+                "OCR(%.0fms, conf=%.2f) slot=%s rarity=%s affixes=%s -> %s (%s) | raw=%s",
+                elapsed_ms,
+                conf,
+                tooltip.slot,
+                tooltip.rarity,
+                tooltip.affixes,
+                result.color.value,
+                result.reason,
+                " / ".join(lines[:6]),
+            )
             self.ocr.put_cache(img_hash, result)
             self.judgment_ready.emit(result, cx, cy, elapsed_ms)
 
@@ -102,6 +133,14 @@ class MonitorWorker(QThread):
 
 
 def main() -> int:
+    log_dir = Path.cwd() / "logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(
+        filename=str(log_dir / "d4_stash_manager.log"),
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(message)s",
+        encoding="utf-8",
+    )
     cfg = load_config()
     profile_path = resource_path(f"profiles/{cfg.active_build}.yaml")
 
@@ -135,6 +174,9 @@ def main() -> int:
     window.update_profile_url_requested.connect(_handle_url_update)
 
     worker.start()
+    window.append_info(
+        f"버전: {GIT_COMMIT} | 빌드: {BUILD_TIMESTAMP} | 모델: {OCR_MODEL_VERSION} | 프로필: {PROFILE_VERSION}"
+    )
     window.show()
     exit_code = app.exec()
     worker.stop()
