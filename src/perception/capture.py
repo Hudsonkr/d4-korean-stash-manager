@@ -55,24 +55,45 @@ class ScreenCapturer:
         width = min(self.roi_width, mon_w)
         height = min(self.roi_height, mon_h)
 
-        # D4 창고/소지품 툴팁은 보통 커서 좌측 또는 우측에 표시됨
-        # 화면 우측 절반이면 좌측, 좌측 절반이면 우측을 우선 탐색
-        if cx - mon_l > mon_w * 0.55:
-            left = max(mon_l, cx - width - 12)
-        else:
-            left = min(mon_l + mon_w - width, cx + 16)
-
+        # D4 창고/소지품 툴팁은 커서 좌측 또는 우측에 표시됨: 두 후보를 모두 검사
+        candidates = []
+        right_left = min(mon_l + mon_w - width, cx + 16)
+        left_left = max(mon_l, cx - width - 12)
+        order = [left_left, right_left] if (cx - mon_l > mon_w * 0.55) else [right_left, left_left]
         top = max(mon_t, min(mon_t + mon_h - height, cy - height // 3))
 
-        region = {
-            "left": int(left),
-            "top": int(top),
-            "width": int(width),
-            "height": int(height),
-        }
-        raw = self._sct.grab(region)
-        img = np.array(raw, dtype=np.uint8)[:, :, :3]  # BGRA -> BGR
-        return img, (cx, cy)
+        for cand_left in order:
+            region = {
+                "left": int(cand_left),
+                "top": int(top),
+                "width": int(width),
+                "height": int(height),
+            }
+            raw = self._sct.grab(region)
+            img = np.array(raw, dtype=np.uint8)[:, :, :3]
+            if self.has_tooltip_box(img):
+                return self.crop_tooltip_box(img), (cx, cy)
+
+        return None, (cx, cy)
+
+    @staticmethod
+    def crop_tooltip_box(img: np.ndarray) -> np.ndarray:
+        """어두운 툴팁 배경의 외곽선 경계를 찾아 불필요한 여백을 제거한다."""
+        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        mask = (gray < 52).astype(np.uint8) * 255
+        contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        if not contours:
+            return img
+        largest = max(contours, key=cv2.contourArea)
+        if cv2.contourArea(largest) < (img.shape[0] * img.shape[1] * 0.12):
+            return img
+        x, y, w, h = cv2.boundingRect(largest)
+        pad = 4
+        x0 = max(0, x - pad)
+        y0 = max(0, y - pad)
+        x1 = min(img.shape[1], x + w + pad)
+        y1 = min(img.shape[0], y + h + pad)
+        return img[y0:y1, x0:x1]
 
     @staticmethod
     def has_tooltip_box(img: np.ndarray) -> bool:

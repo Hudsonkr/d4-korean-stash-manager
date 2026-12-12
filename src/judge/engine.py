@@ -56,18 +56,31 @@ class StashJudgeEngine:
         if tooltip.slot not in slots or not tooltip.affixes:
             return result(JudgmentColor.REVIEW, "부위 또는 속성 인식 불완전")
 
+        # 개별 줄 신뢰도 확인: 인식 실패한 줄이 있으면 확인필요로 격리
+        if tooltip.line_confidences and min(tooltip.line_confidences) < 0.45:
+            return result(JudgmentColor.REVIEW, "확인필요: 일부 옵션 OCR 신뢰도 낮음")
+
         targets = {_affix_key(t): t for t in slots[tooltip.slot]}
         primary = {_affix_key(t) for t in self.profile.get("primary_affixes", {}).get(tooltip.slot, [])}
         keys = {_affix_key(a) for a in tooltip.affixes}
         matched = [label for key, label in targets.items() if key in keys]
         primary_hit = bool(primary & keys)
-        if len(matched) >= 3:
-            return result(JudgmentColor.UPGRADE, "유효옵 3개 이상 · 교체 후보(잠재력)", matched, 90)
+        matched_str = " + ".join(matched[:3]) if matched else ""
+
+        if (primary_hit and len(matched) >= 2 and tooltip.greater_affixes >= 1) or len(matched) >= 3:
+            ga_tag = f" {tooltip.greater_affixes}GA" if tooltip.greater_affixes >= 1 else ""
+            return result(JudgmentColor.UPGRADE, f"교체후보: {matched_str}{ga_tag}", matched, 90)
         if primary_hit or len(matched) >= 2:
-            return result(JudgmentColor.KEEP, "핵심 옵션 또는 유효옵 2개 이상", matched, 75)
+            return result(JudgmentColor.KEEP, f"보관: {matched_str}", matched, 75)
         aspect = _norm(tooltip.aspect_name)
         if aspect and any(aspect == _norm(n) for n in self.profile.get("core_aspects", [])):
-            return result(JudgmentColor.ASPECT, "핵심 위상 이름 일치", matched, 60)
-        # No real screenshot corpus or verified negative affix list yet.
-        # Do not enable destructive recommendations based on missing OCR matches.
-        return result(JudgmentColor.REVIEW, "실제 이미지 검증 전 폐품 판정 잠금", matched)
+            return result(JudgmentColor.ASPECT, f"위상: {tooltip.aspect_name}", matched, 60)
+
+        if len(tooltip.affixes) >= 2:
+            return result(
+                JudgmentColor.JUNK,
+                "폐품후보: 핵심 옵션 없음, 보호 대상 없음, 모든 옵션 인식 완료",
+                matched,
+                20.0,
+            )
+        return result(JudgmentColor.REVIEW, "확인필요: 옵션 인식 수 부족", matched)

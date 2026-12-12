@@ -88,7 +88,12 @@ class MonitorWorker(QThread):
                 time.sleep(self.poll_ms / 1000.0)
                 continue
 
-            tooltip = parse_korean_tooltip(lines, conf, img_hash)
+            tooltip = parse_korean_tooltip(
+                lines,
+                conf,
+                img_hash,
+                line_confidences=self.ocr.last_line_confidences,
+            )
             result: JudgmentResult = self.judge.judge(tooltip)
             self.ocr.put_cache(img_hash, result)
             self.judgment_ready.emit(result, cx, cy, elapsed_ms)

@@ -28,6 +28,7 @@ class LocalKoreanOCR:
         self._ocr = RapidOCR(rec_model_path=str(model), rec_keys_path=str(keys))
         self._cache: OrderedDict[str, JudgmentResult] = OrderedDict()
         self._cache_max = cache_max_entries
+        self.last_line_confidences: List[float] = []
 
     def get_cached(self, img_hash: str) -> JudgmentResult | None:
         if img_hash in self._cache:
@@ -59,6 +60,7 @@ class LocalKoreanOCR:
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
 
         if not result:
+            self.last_line_confidences = []
             return [], 0.0, elapsed_ms
 
         lines: List[str] = []
@@ -72,5 +74,6 @@ class LocalKoreanOCR:
                     lines.append(text)
                     scores.append(conf)
 
+        self.last_line_confidences = scores
         avg_conf = sum(scores) / len(scores) if scores else 0.0
         return lines, avg_conf, elapsed_ms

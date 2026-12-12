@@ -44,7 +44,7 @@ def test_material_item():
     assert res.color == JudgmentColor.MATERIAL
 
 
-def test_junk_locked_until_real_images_verified():
+def test_junk_unlocked_for_clear_non_build_item():
     engine = StashJudgeEngine(PROFILE)
     lines = [
         "전설 바지",
@@ -55,7 +55,7 @@ def test_junk_locked_until_real_images_verified():
     ]
     tooltip = parse_korean_tooltip(lines, confidence=0.88)
     res = engine.judge(tooltip)
-    assert res.color == JudgmentColor.REVIEW
+    assert res.color == JudgmentColor.JUNK
 
 def test_dot_one_primary_is_keep():
     engine = StashJudgeEngine(PROFILE)
@@ -70,7 +70,7 @@ def test_crit_only_is_not_keep():
     engine = StashJudgeEngine(PROFILE)
     item = parse_korean_tooltip(["장비 이름", "전설 반지", "아이템 위력 800",
                                 "+10% 극대화 확률", "+50% 극대화 피해"], 0.95)
-    assert engine.judge(item).color == JudgmentColor.REVIEW
+    assert engine.judge(item).color == JudgmentColor.JUNK
 
 
 def test_summon_text_does_not_make_equipment_material():

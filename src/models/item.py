@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import List, Optional
+from typing import Dict, List, Optional
 
 
 class JudgmentColor(str, Enum):
@@ -37,9 +37,15 @@ class ItemTooltip:
     item_power: int = 0
     greater_affixes: int = 0  # 상급 속성(GA) 개수
     affixes: List[str] = field(default_factory=list)
+    implicit_affixes: List[str] = field(default_factory=list)
+    tempered_affixes: List[str] = field(default_factory=list)
+    unique_effect: str = ""
     aspect_name: str = ""
+    skill_ranks: Dict[str, int] = field(default_factory=dict)
+    affix_values: Dict[str, float] = field(default_factory=dict)
     is_material: bool = False
     ocr_confidence: float = 0.0
+    line_confidences: List[float] = field(default_factory=list)
     image_hash: str = ""
 
 

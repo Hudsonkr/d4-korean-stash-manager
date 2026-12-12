@@ -17,12 +17,18 @@ MATERIAL_KEYWORDS = [
 ]
 
 
-def parse_korean_tooltip(lines: List[str], confidence: float, image_hash: str = "") -> ItemTooltip:
+def parse_korean_tooltip(
+    lines: List[str],
+    confidence: float,
+    image_hash: str = "",
+    line_confidences: List[float] | None = None,
+) -> ItemTooltip:
     """OCR로 추출된 줄 목록을 ItemTooltip 객체로 구조화한다."""
     raw_text = "\n".join(lines)
     tooltip = ItemTooltip(
         raw_text=raw_text,
         ocr_confidence=confidence,
+        line_confidences=list(line_confidences or []),
         image_hash=image_hash,
     )
 
@@ -74,8 +80,21 @@ def parse_korean_tooltip(lines: List[str], confidence: float, image_hash: str = 
                 tooltip.aspect_name = clean
             continue
         # 수치(+ 또는 %)가 포함된 줄을 속성 후보로 수집
-        if re.search(r"[+\-]?\d+(\.\d+)?%?", clean) and ("아이템 위력" not in clean):
+        num_match = re.search(r"([+\-]?\d+(?:\.\d+)?)\s*%?", clean)
+        if num_match and ("아이템 위력" not in clean) and ("내구도" not in clean) and ("요구 레벨" not in clean):
             affixes.append(clean)
+            try:
+                val = float(num_match.group(1).replace("+", ""))
+                tooltip.affix_values[clean] = val
+            except ValueError:
+                pass
+            # 기술 등급 추출 (예: "+3 눈보라", "눈보라 기술 등급 +3")
+            rank_match = re.search(r"(?:\+(\d+)\s*([가-힣\s]+)|([가-힣\s]+?)\s*기술\s*등급\s*\+(\d+))", clean)
+            if rank_match:
+                if rank_match.group(1) and rank_match.group(2):
+                    tooltip.skill_ranks[rank_match.group(2).strip()] = int(rank_match.group(1))
+                elif rank_match.group(3) and rank_match.group(4):
+                    tooltip.skill_ranks[rank_match.group(3).strip()] = int(rank_match.group(4))
 
     tooltip.affixes = affixes
     return tooltip
