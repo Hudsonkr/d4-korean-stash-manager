@@ -1,0 +1,129 @@
+# 애플리케이션 진입점 및 백그라운드 감시 루프
+from __future__ import annotations
+
+import sys
+import time
+from pathlib import Path
+
+from PyQt6.QtCore import QThread, pyqtSignal
+from PyQt6.QtWidgets import QApplication
+
+from src.config import load_config
+from src.judge.engine import StashJudgeEngine
+from src.models.item import JudgmentResult
+from src.perception.capture import ScreenCapturer, compute_image_hash
+from src.perception.ocr_engine import LocalKoreanOCR
+from src.perception.parser import parse_korean_tooltip
+from src.ui.main_window import MainWindow
+from src.ui.overlay import ClickThroughOverlay
+from src.updater import ProfileUpdater
+
+
+def resource_path(rel_path: str) -> Path:
+    """PyInstaller 단일 실행 파일(_MEIPASS) 및 개발 환경 경로를 모두 지원한다."""
+    base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+    return base / rel_path
+
+
+class MonitorWorker(QThread):
+    """마우스오버 툴팁 감지 -> OCR -> 판정 파이프라인 워커."""
+
+    judgment_ready = pyqtSignal(object, int, int, float)
+
+    def __init__(self, profile_path: Path, poll_ms: int = 220, min_conf: float = 0.55) -> None:
+        super().__init__()
+        self.poll_ms = poll_ms
+        self.active = False
+        self._stop_flag = False
+        self.capturer = ScreenCapturer()
+        self.ocr = LocalKoreanOCR()
+        self.judge = StashJudgeEngine(profile_path, min_confidence=min_conf)
+        self._last_hash = ""
+
+    def set_active(self, active: bool) -> None:
+        self.active = active
+
+    def clear_cache(self) -> None:
+        self.ocr.clear_cache()
+        self._last_hash = ""
+
+    def reload_profile(self) -> None:
+        self.judge.reload()
+        self.clear_cache()
+
+    def stop(self) -> None:
+        self._stop_flag = True
+
+    def run(self) -> None:
+        while not self._stop_flag:
+            if not self.active:
+                time.sleep(0.1)
+                continue
+
+            img, (cx, cy) = self.capturer.capture_tooltip_roi()
+            if img is None or not self.capturer.has_tooltip_box(img):
+                time.sleep(self.poll_ms / 1000.0)
+                continue
+
+            img_hash = compute_image_hash(img)
+            if img_hash == self._last_hash:
+                time.sleep(self.poll_ms / 1000.0)
+                continue
+
+            self._last_hash = img_hash
+            cached = self.ocr.get_cached(img_hash)
+            if cached is not None:
+                self.judgment_ready.emit(cached, cx, cy, 0.0)
+                time.sleep(self.poll_ms / 1000.0)
+                continue
+
+            lines, conf, elapsed_ms = self.ocr.recognize(img)
+            if not lines:
+                time.sleep(self.poll_ms / 1000.0)
+                continue
+
+            tooltip = parse_korean_tooltip(lines, conf, img_hash)
+            result: JudgmentResult = self.judge.judge(tooltip)
+            self.ocr.put_cache(img_hash, result)
+            self.judgment_ready.emit(result, cx, cy, elapsed_ms)
+
+            time.sleep(self.poll_ms / 1000.0)
+
+
+def main() -> int:
+    cfg = load_config()
+    profile_path = resource_path(f"profiles/{cfg.active_build}.yaml")
+
+    app = QApplication(sys.argv)
+    window = MainWindow()
+    overlay = ClickThroughOverlay(opacity=cfg.overlay_opacity)
+
+    worker = MonitorWorker(profile_path, cfg.poll_interval_ms, cfg.ocr_min_confidence)
+    updater = ProfileUpdater(profile_path)
+
+    def _handle_reload() -> None:
+        worker.reload_profile()
+        window.append_info("로컬 빌드 프로필을 새로고침하고 OCR 캐시를 초기화했습니다.")
+
+    def _handle_url_update(url: str) -> None:
+        ok, msg = updater.update_from_url(url)
+        if ok:
+            worker.reload_profile()
+        window.append_info(msg)
+
+    worker.judgment_ready.connect(lambda res, x, y, ms: (overlay.show_judgment(res, x, y), window.append_result(res, ms)))
+    window.toggle_monitoring.connect(worker.set_active)
+    window.clear_cache_requested.connect(worker.clear_cache)
+    window.reload_profile_requested.connect(_handle_reload)
+    window.update_profile_url_requested.connect(_handle_url_update)
+
+    worker.start()
+    window.show()
+    exit_code = app.exec()
+    worker.stop()
+    worker.wait(1500)
+    return exit_code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
