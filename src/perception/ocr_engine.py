@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import time
+import sys
+from pathlib import Path
 from collections import OrderedDict
 from typing import List, Tuple
 
@@ -16,7 +18,14 @@ class LocalKoreanOCR:
     """오프라인 RapidOCR 래퍼 및 해시 캐시."""
 
     def __init__(self, cache_max_entries: int = 256) -> None:
-        self._ocr = RapidOCR()
+        root = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2]))
+        model = root / "models" / "korean_rec.onnx"
+        keys = root / "models" / "korean_dict.txt"
+        if not model.is_file() or not keys.is_file():
+            raise RuntimeError("한국어 OCR 모델/사전 누락: models/korean_rec.onnx, korean_dict.txt")
+        # Pin a mutually compatible model/dictionary pair at packaging time.
+        # Never silently fall back to the default recognition model.
+        self._ocr = RapidOCR(rec_model_path=str(model), rec_keys_path=str(keys))
         self._cache: OrderedDict[str, JudgmentResult] = OrderedDict()
         self._cache_max = cache_max_entries
 
@@ -54,7 +63,7 @@ class LocalKoreanOCR:
 
         lines: List[str] = []
         scores: List[float] = []
-        for item in result:
+        for item in sorted(result, key=lambda r: (min(p[1] for p in r[0]), min(p[0] for p in r[0]))):
             # RapidOCR item: [box, text, confidence]
             if len(item) >= 3:
                 text = str(item[1]).strip()

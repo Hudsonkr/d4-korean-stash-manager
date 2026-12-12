@@ -33,6 +33,7 @@ class ItemTooltip:
     name: str = ""
     rarity: str = ""          # 신화, 고유, 선조, 전설, 희귀, 일반
     slot: str = ""            # 투구, 가슴 방어구, 장갑, 바지, 장화, 목걸이, 반지, 한손 무기, 중심점 등
+    is_ancestral: bool = False
     item_power: int = 0
     greater_affixes: int = 0  # 상급 속성(GA) 개수
     affixes: List[str] = field(default_factory=list)

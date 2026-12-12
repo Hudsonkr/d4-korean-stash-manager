@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 
 from PyQt6.QtCore import QThread, pyqtSignal
-from PyQt6.QtWidgets import QApplication
+from PyQt6.QtWidgets import QApplication, QMessageBox
 
 from src.config import load_config
 from src.judge.engine import StashJudgeEngine
@@ -29,6 +29,7 @@ class MonitorWorker(QThread):
     """마우스오버 툴팁 감지 -> OCR -> 판정 파이프라인 워커."""
 
     judgment_ready = pyqtSignal(object, int, int, float)
+    judgment_cleared = pyqtSignal()
 
     def __init__(self, profile_path: Path, poll_ms: int = 220, min_conf: float = 0.55) -> None:
         super().__init__()
@@ -57,11 +58,14 @@ class MonitorWorker(QThread):
     def run(self) -> None:
         while not self._stop_flag:
             if not self.active:
+                self._last_hash = ""
                 time.sleep(0.1)
                 continue
 
             img, (cx, cy) = self.capturer.capture_tooltip_roi()
             if img is None or not self.capturer.has_tooltip_box(img):
+                self._last_hash = ""
+                self.judgment_cleared.emit()
                 time.sleep(self.poll_ms / 1000.0)
                 continue
 
@@ -79,6 +83,8 @@ class MonitorWorker(QThread):
 
             lines, conf, elapsed_ms = self.ocr.recognize(img)
             if not lines:
+                self._last_hash = ""
+                self.judgment_cleared.emit()
                 time.sleep(self.poll_ms / 1000.0)
                 continue
 
@@ -98,7 +104,11 @@ def main() -> int:
     window = MainWindow()
     overlay = ClickThroughOverlay(opacity=cfg.overlay_opacity)
 
-    worker = MonitorWorker(profile_path, cfg.poll_interval_ms, cfg.ocr_min_confidence)
+    try:
+        worker = MonitorWorker(profile_path, cfg.poll_interval_ms, cfg.ocr_min_confidence)
+    except Exception as exc:
+        QMessageBox.critical(window, "초기화 실패", str(exc))
+        return 1
     updater = ProfileUpdater(profile_path)
 
     def _handle_reload() -> None:
@@ -112,7 +122,9 @@ def main() -> int:
         window.append_info(msg)
 
     worker.judgment_ready.connect(lambda res, x, y, ms: (overlay.show_judgment(res, x, y), window.append_result(res, ms)))
+    worker.judgment_cleared.connect(overlay.hide)
     window.toggle_monitoring.connect(worker.set_active)
+    window.toggle_monitoring.connect(lambda active: overlay.hide() if not active else None)
     window.clear_cache_requested.connect(worker.clear_cache)
     window.reload_profile_requested.connect(_handle_reload)
     window.update_profile_url_requested.connect(_handle_url_update)
