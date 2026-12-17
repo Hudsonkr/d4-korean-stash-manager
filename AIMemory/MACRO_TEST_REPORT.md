@@ -46,3 +46,7 @@
   3. `load_config()` 비정상 숫자(`NaN`/`inf`/`bool`) 및 문자열 boolean 방어 (`PASS`)
   4. `DiagnosticLogger` 5MB 절단 시 누락 건수 카운트, `SESSION_STOP` 강제 기록, `SESSION_START` 설정 메타, `OS 입력 전송 완료 시각 기준` 명시 (`PASS`)
   5. `use_diag_log` 실행 중 변경 시 다음 시작 적용 안내 추가 및 EXE 재빌드 (`PASS`)
+
+## 실전 영상 대조 검증 (TEST-14, 2026-12-17 16:02 KST)
+- 대상: `E:\촬영원본\ScreenRecorderProject2_1.mp4` (`154.30초`, `2512x1080`) + `s7`/`s10` 로그
+- 결과: 매크로 가동 구간 `t=60s~140s` 5초 간격 샘플 14개 시점 전체에서 **탈 라샤 `3`중첩 버프 아이콘 확인 (`14/14`)** 및 상단 클릭 투과 HUD 정상 동작 확인 (`PASS (샘플링 관찰 기준)`, 상세: `AIMemory/MACRO_VIDEO_OBSERVATION_2026-12-17.md`)

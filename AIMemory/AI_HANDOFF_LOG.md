@@ -127,3 +127,9 @@
 ### 2026-12-17 15:53 KST · Antigravity — 3원소 HUD 포함 EXE 빌드 완료
 - **작업 내용**: 기존 실행 프로세스 종료 후 `D:\디아블로 매크로\dist\D4_TalRasha_Macro.exe` 재빌드 완료 (3원소 입력 기준 타이머 HUD 포함)
 - **미완료 작업**: 사용자 인게임 수동 관찰(TEST-14, 실제 게임 내 탈 라샤 버프 아이콘과 HUD 대조)
+
+### 2026-12-17 16:02 KST · Antigravity — 실전 영상(`ScreenRecorderProject2_1.mp4`) 및 로그(`s7`, `s10`) 대조 분석 완료
+- **작업 내용**: `E:\촬영원본\ScreenRecorderProject2_1.mp4`(154.30초) `t=60s~140s` 5초 간격 17프레임 추출·육안 판독 및 `s7`·`s10` 진단 로그(`차단 0`, `오류 0`) 대조
+- **관찰 결과**: 매크로 가동 중 샘플 14개 시점 모두에서 상단 HUD `[입력기준 3/3]`과 하단 버프바 탈 라샤 `3`중첩 아이콘 동시 유지 확인 (미관찰 프레임 구간은 `UNKNOWN` 구분 명시)
+- **변경한 파일**: `AIMemory/MACRO_VIDEO_OBSERVATION_2026-12-17.md`, `AIMemory/MACRO_TEST_REPORT.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음 (단, `t=0~59s` 등 전체 프레임 정밀 분석 필요 시 추가 추출 가능)
