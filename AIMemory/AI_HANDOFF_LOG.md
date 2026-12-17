@@ -44,3 +44,9 @@
 - **변경한 파일**: `macro/main.py`, `AIMemory/MACRO_COOLDOWN_AUDIT_2026-12-17.md`, `AIMemory/MACRO_FIX_REPORT.md`, `AIMemory/MACRO_TEST_REPORT.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **검증 결과**: TEST-01~13, TEST-15 PASS / TEST-14(실제 게임 내 사용자 수동 검증) 미검증
 - **미완료 작업**: 사용자 인게임 수동 검증(TEST-14)
+
+
+### 2026-12-17 KST · ChatGPT — 모든 작업 내용 GitHub 기록 규칙 재확인
+- 사용자 재지시: 모든 AI의 분석, 검증, 수정 지시서 및 프롬프트도 GitHub에 올려 공통 정본으로 공유.
+- README_AI.md, AI_SHARED_PROMPT.md에 필수 기록 규칙 추가. MACRO_FIX_INSTRUCTIONS_2026-12-17.md에 직전 매크로 수정 지시서의 요구사항 보존(역사적 지시, 최신 수정 결과와 구분).
+- 최신 Antigravity 인계상 TEST-14 실제 게임 수동 검증은 미완료. 이번 작업은 문서 기록만 수행하고 소스 및 기존 테스트 보고서를 수정하지 않음.
