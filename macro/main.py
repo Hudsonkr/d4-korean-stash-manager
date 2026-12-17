@@ -438,6 +438,7 @@ class MacroEngine:
 
         self.last_valid_stack_time = 0.0
         self.last_tal_rasha_time = 0.0
+        self.element_last_sent = {"방화": 0.0, "서리": 0.0, "감전": 0.0}
         self._last_manual_trigger = 0.0
         self._last_manual_teleport = 0.0
         self._manual_move_at = 0.0
@@ -485,6 +486,7 @@ class MacroEngine:
             self._manual_bliz_pending = False
             self._manual_key_held = False
             self._in_tal_rasha_cycle = False
+            self.element_last_sent = {"방화": 0.0, "서리": 0.0, "감전": 0.0}
             my_session = self.session_id
             self._stop_reason = "LOOP_EXIT"
             cfg_snap = dict(self._config)
@@ -571,12 +573,25 @@ class MacroEngine:
                 return True
             time.sleep(min(SMART_SLEEP_STEP, remaining))
 
+    def get_element_remaining(self, window_sec: float = 8.0) -> dict[str, float]:
+        """OS 입력 전송 기준 각 원소(방화/서리/감전)의 8초 이내 남은 시간을 반환한다."""
+        now = time.monotonic()
+        with self.state_lock:
+            snap = dict(self.element_last_sent)
+        return {
+            elem: max(0.0, window_sec - (now - ts)) if ts > 0.0 else 0.0
+            for elem, ts in snap.items()
+        }
+
     def _log_input_result(
         self, key_str: str, my_session: int, event_type: str, dispatch_result: str, reason: str = ""
     ) -> None:
         cfg = self.get_config_snapshot()
         mode = self.logger.resolve_mode(cfg)
         skill, elem, cfg_ms = self.logger.resolve_skill_meta(key_str, mode, cfg)
+        if event_type == "INPUT_SENT" and elem in ("방화", "서리", "감전"):
+            with self.state_lock:
+                self.element_last_sent[elem] = time.monotonic()
         self.logger.log_event(
             session_id=my_session,
             event_type=event_type,
@@ -1027,10 +1042,11 @@ class MacroEngine:
 
 
 class StatusOverlay:
-    """게임 화면 상단 중앙에 매크로 동작 상태(초록/빨강 원)를 클릭 투과로 표시하는 오버레이."""
+    """게임 화면 상단 중앙에 매크로 동작 상태와 입력 기준 3원소 타이머를 클릭 투과로 표시하는 오버레이."""
 
     TRANSPARENT_KEY = "#010203"
-    SIZE = 24
+    WIDTH = 330
+    HEIGHT = 28
 
     def __init__(self, master: tk.Tk):
         self.win = tk.Toplevel(master)
@@ -1041,21 +1057,32 @@ class StatusOverlay:
             self.win.attributes("-transparentcolor", self.TRANSPARENT_KEY)
 
         screen_w = self.win.winfo_screenwidth()
-        x = (screen_w - self.SIZE) // 2
+        x = (screen_w - self.WIDTH) // 2
         y = 10
-        self.win.geometry(f"{self.SIZE}x{self.SIZE}+{x}+{y}")
+        self.win.geometry(f"{self.WIDTH}x{self.HEIGHT}+{x}+{y}")
 
         self.canvas = tk.Canvas(
             self.win,
-            width=self.SIZE,
-            height=self.SIZE,
+            width=self.WIDTH,
+            height=self.HEIGHT,
             bg=self.TRANSPARENT_KEY,
             highlightthickness=0,
             bd=0,
         )
         self.canvas.pack()
+        self.bg_rect = self.canvas.create_rectangle(
+            1, 1, self.WIDTH - 1, self.HEIGHT - 1, fill="#111827", outline="#374151", width=1
+        )
         self.dot = self.canvas.create_oval(
-            3, 3, self.SIZE - 3, self.SIZE - 3, fill="#ef4444", outline="#7f1d1d", width=2
+            7, 7, 21, 21, fill="#ef4444", outline="#7f1d1d", width=2
+        )
+        self.hud_text = self.canvas.create_text(
+            28,
+            14,
+            anchor="w",
+            text="[입력기준] 대기중 (화 - | 냉 - | 전 -)",
+            fill="#9ca3af",
+            font=("Malgun Gothic", 9, "bold"),
         )
 
         self.win.update_idletasks()
@@ -1078,11 +1105,27 @@ class StatusOverlay:
         except Exception:
             pass
 
-    def set_running(self, running: bool) -> None:
+    def set_running(self, running: bool, rem: dict[str, float] | None = None) -> None:
         if running:
             self.canvas.itemconfigure(self.dot, fill="#10b981", outline="#064e3b")
+            if rem is not None:
+                f_rem = rem.get("방화", 0.0)
+                c_rem = rem.get("서리", 0.0)
+                l_rem = rem.get("감전", 0.0)
+                active_cnt = sum(1 for v in (f_rem, c_rem, l_rem) if v > 0.0)
+                color = "#10b981" if active_cnt == 3 else ("#f59e0b" if active_cnt >= 1 else "#ef4444")
+                self.canvas.itemconfigure(
+                    self.hud_text,
+                    text=f"[입력기준 {active_cnt}/3] 화 {f_rem:.1f}s | 냉 {c_rem:.1f}s | 전 {l_rem:.1f}s",
+                    fill=color,
+                )
         else:
             self.canvas.itemconfigure(self.dot, fill="#ef4444", outline="#7f1d1d")
+            self.canvas.itemconfigure(
+                self.hud_text,
+                text="[입력기준] 대기중 (화 - | 냉 - | 전 -)",
+                fill="#9ca3af",
+            )
 
     def destroy(self) -> None:
         try:
@@ -1190,6 +1233,8 @@ class MacroGUI:
         cur_running = self.engine.is_running()
         if cur_running != self._last_ui_running:
             self._update_status_ui(cur_running)
+        elif cur_running and hasattr(self, "overlay"):
+            self.overlay.set_running(True, self.engine.get_element_remaining())
         if self.engine.logger.last_error and not self.var_validation_msg.get():
             self.var_validation_msg.set(self.engine.logger.last_error)
         self.root.after(200, self._poll_engine_status)
@@ -1803,7 +1848,7 @@ class MacroGUI:
     def _update_status_ui(self, running: bool) -> None:
         self._last_ui_running = running
         if hasattr(self, "overlay"):
-            self.overlay.set_running(running)
+            self.overlay.set_running(running, self.engine.get_element_remaining())
         if running:
             self.status_frame.configure(
                 bg=self.BG_GREEN, highlightbackground=self.ACCENT_GREEN
