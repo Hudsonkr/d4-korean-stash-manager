@@ -74,3 +74,9 @@
 - **변경한 파일**: `macro/main.py`, `AIMemory/MACRO_TEST_REPORT.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **검증 결과**: `SAFETY_TESTS_PASSED` 통과 / `TEST-14`(실제 게임 내 사용자 수동 검증) 미검증
 - **미완료 작업**: 사용자 인게임 수동 검증(TEST-14)
+
+
+### 2026-12-17 KST · ChatGPT — 실행 로그 및 관찰 기록 요구사항
+- 사용자 지시: 쿨타임과 중첩 분석을 위한 매크로 실행 로그 필요.
+- 기준 a0ec8d0. 지속적인 실행 로그 구현은 확인되지 않음. `MACRO_RUNTIME_LOG_REQUIREMENTS.md`에 세션별 입력 이벤트, 수동 게임 관찰, 로그 스키마, 진단 요약 및 테스트/공유 기준 기록.
+- 입력 전송 성공과 실제 게임 발동/중첩은 구분하고 관찰 없는 값은 UNKNOWN. 진단 목적이며 자동사냥 피드백 기능 추가 금지. 이번에는 요구사항 문서만 커밋, 실제 코드 구현/EXE 빌드 및 TEST-14는 미완료.
