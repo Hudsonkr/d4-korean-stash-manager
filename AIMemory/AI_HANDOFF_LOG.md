@@ -98,3 +98,9 @@
 - **변경한 파일**: `macro/main.py`, `macro/test_macro.py`, `AIMemory/MACRO_TEST_REPORT.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **검증 결과**: `python -m unittest -v test_macro.py` (4/4 PASS) / `TEST-14`(실제 게임 내 사용자 수동 검증) 미검증
 - **미완료 작업**: 사용자 인게임 수동 검증(TEST-14)
+
+
+### 2026-12-17 KST · ChatGPT — b20d600 후속 검토
+- 직접 키 해제, 로그 절단 카운트/종료 기록, 시작 설정 일부 메타 및 재현 가능 unittest 4개 소스 확인. 4/4 PASS와 EXE 빌드는 Antigravity 보고.
+- 잔여: test_foreground_exception_blocks_input의 main.ctypes 모의는 함수 내부 import와 불일치, 동시 정지 키 해제 경합 미검증. 관찰 CSV 처리/실제 중첩 및 쿨타임 측정 미완료(TEST-14). 시작 메타는 부분 반영.
+- MACRO_RUNTIME_LOG_REVIEW_2026-12-17.md에 후속 결과 추가. 소스/EXE 수정 및 테스트 재실행 없음. 사용자 수동 관찰 자료와 진단 로그 대조를 다음 단계로 함.
