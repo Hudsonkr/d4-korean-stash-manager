@@ -104,3 +104,7 @@
 - 직접 키 해제, 로그 절단 카운트/종료 기록, 시작 설정 일부 메타 및 재현 가능 unittest 4개 소스 확인. 4/4 PASS와 EXE 빌드는 Antigravity 보고.
 - 잔여: test_foreground_exception_blocks_input의 main.ctypes 모의는 함수 내부 import와 불일치, 동시 정지 키 해제 경합 미검증. 관찰 CSV 처리/실제 중첩 및 쿨타임 측정 미완료(TEST-14). 시작 메타는 부분 반영.
 - MACRO_RUNTIME_LOG_REVIEW_2026-12-17.md에 후속 결과 추가. 소스/EXE 수정 및 테스트 재실행 없음. 사용자 수동 관찰 자료와 진단 로그 대조를 다음 단계로 함.
+
+### 2026-12-17 15:46 KST · Antigravity — 첫 실전 진단 로그(세션 2·5) 요약 공유
+- **작업 내용**: 사용자 인게임 실행 후 생성된 `s2`·`s5` 요약(`입력 차단 0`, `오류 0`, `로그 절단 NO`, 구상 번개 평균 `292.5ms`/`293.1ms`, 순간이동 `6794.8ms`/`6800.0ms`)을 개인정보 제거 요약 문서(`AIMemory/MACRO_RUNTIME_SESSION_2026-12-17.md`)로 GitHub `master`에 공유
+- **미완료 작업**: 사용자 인게임 버프(탈 라샤 3중첩) 수동 관찰 결과 회신(`TEST-14`)
