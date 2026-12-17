@@ -13,3 +13,8 @@
 - **신규 아이템 및 교체 내역**: `티리엘의 권능 ★`(품질 25, `이그니벡스`) 및 구상 번개 6스킬 쿨다운 반영 완료(로컬 백업: `backup_aimemory_20261217`)
 - **미완료 작업**: 없음 (원격 파일 수 및 SHA256 검증 완료)
 - **다음 AI가 수행할 작업**: 신규 장비·스크린샷 추가 시 `AIMemory/evidence/` 및 `BALL_LIGHTNING_BUILD_PROFILE.md`에 이어서 기록
+
+### 2026-12-17 14:56 KST · Antigravity
+- **작업 내용**: 최신 장착 정보(`티리엘의 권능 ★`·6스킬 쿨다운) 및 매크로 전체 자료(`macro/` 폴더: `main.py`, `config.json`, `build_exe.bat`, `requirements.txt`, `AIMemory/`)를 GitHub `master`에 커밋 및 푸시
+- **변경한 파일**: `macro/*`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
