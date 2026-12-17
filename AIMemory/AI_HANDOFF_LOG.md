@@ -25,6 +25,11 @@
 - 미확인: 실제 슬롯 총수(툴팁상 7칸 예상), 추가 부적과 세트 구성, 이전 문장 보관 여부.
 - 원본 업로드 미완료: `AIMemory/evidence/스크린샷 2026-12-17 150227.webp`, 원본 33,778바이트, SHA256 `bda2e684747044f95852b89abd0edaa796532749f94b82960960bc37d4480736`. 원본 바이트를 연결 도구로 전달할 수 없어 다음 로컬 AI가 파일을 추가하고 SHA256 목록을 갱신해야 한다. 기존 이미지 100개는 유지.
 
+### 2026-12-17 KST · ChatGPT — 문장 부적 슬롯 실사용 정정
+- 사용자 직접 확인: 새 영광의 저항 호라드림 문장에서도 추가 부적을 장착할 수 없음.
+- 기존 7칸 예상 철회. 현재 6칸 운용으로 기록하고 탈 라샤 5/5 + 케인 2/5 마지막 확인 구성 유지(변경 미확인). 문장 툴팁의 부적 칸 +1 원문은 그대로 보존하되 별도의 7번째 칸으로 계산하지 않는다. 정확한 게임 내부 적용 원인은 미확인.
+- 변경 파일: BALL_LIGHTNING_BUILD_PROFILE.md, ITEM_INVENTORY_LOG.md, AI_HANDOFF_LOG.md. 이전 원본 이미지 업로드 대기는 별개로 유지.
+
 ### 2026-12-17 15:05 KST · Antigravity
 - **작업 내용**: ChatGPT 검증(커밋 `92090fc`) 보완 8개 항목 반영 — `macro/main.py` `_ball_lightning_loop` 중복 제거, `macro/config.json` 업로드, 히드라 단축키 `좌클릭` 통일, `macro/AIMemory/BUILD_PROFILE.md`·`HANDOFF_NOW.md` 동기화
 - **검증 결과**: `py_compile` 및 `BOTH_HYDRA_LEFT_SIM_PASSED` 통과 (원본 WEBP 100개 무변경 보존, 미확인 정복자/능력치/부적 임의 작성 없음)
