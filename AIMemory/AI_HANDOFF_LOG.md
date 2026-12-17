@@ -167,3 +167,8 @@
 ### 2026-12-17 KST · ChatGPT — 장갑 독 저항 마법부여 상담
 - 현재 폭풍을 가르는 자의 마인 팔목 장갑 독 저항+3025 대신 번개 피해 계수 x% 우선 추천(독 저항 충분 및 실제 마법부여 후보 표시 전제). 대안 극대화 피해 계수, 취약 피해 계수, 모든 피해 계수. 기존 지능196/극확8.1%/보호막18.8%/극피 담금질73%/숙련 발동 마나10/위상42% 유지. 실제 전체 저항과 피해 계수 및 후보 미확인, DPS 순위 확정 아님. 실제 변경 보고 전 장착 프로필 유지.
 - 참고: https://d4guides.gg/en/build/sorcerer-ball-lightning?v=push ; https://mobalytics.gg/diablo-4/builds/zaramos-ball-lightning (12/14 갱신, 장갑 번개 피해 계수 권장). 소스/설정 변경 없음.
+
+
+### 2026-12-17 KST · ChatGPT — 장갑 담금질 감전 피해 확인
+- 사용자가 담금질 후보 감전 피해를 확인함. 시즌16 D4Guides 감전 피해 기본 범위 +20~40%, 장갑 가능: https://d4guides.gg/en/database/affixes/shock-damage . D4Guides 및 Icy Veins 공전 구상 번개 가이드 모두 장갑 극대화 피해 담금질 권장: https://d4guides.gg/en/build/sorcerer-ball-lightning?v=push ; https://www.icy-veins.com/d4/guides/ball-lightning-sorcerer-build/ .
+- 현재 극대화 피해 +73% 담금질 유지 권장. 독 저항 +3025는 일반 속성으로 담금질과 구분. 실제 변경 없음. 전체 극확 및 피해 합산값 미확인으로 실제 DPS 우열 단정하지 않음.
