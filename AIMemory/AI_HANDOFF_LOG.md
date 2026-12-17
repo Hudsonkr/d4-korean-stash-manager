@@ -18,3 +18,10 @@
 - **작업 내용**: 최신 장착 정보(`티리엘의 권능 ★`·6스킬 쿨다운) 및 매크로 전체 자료(`macro/` 폴더: `main.py`, `config.json`, `build_exe.bat`, `requirements.txt`, `AIMemory/`)를 GitHub `master`에 커밋 및 푸시
 - **변경한 파일**: `macro/*`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+
+### 2026-12-17 15:02 KST · ChatGPT — 문장 교체
+- 사용자 '문장 바꿨다' 및 실제 장착 중 스크린샷으로 확인: 영광의 저항 호라드림 문장, 전설 850, 모든 원소 저항 +9.0%, 케인의 거친 번개 극대화 확률 +4%, 부적 칸 6개 해제 및 +1개. 기존 위습 문장은 미장착으로 변경.
+- 변경: BALL_LIGHTNING_BUILD_PROFILE.md, ITEM_INVENTORY_LOG.md, AI_HANDOFF_LOG.md. 나머지 장비/기술 기록은 변경하지 않음.
+- 미확인: 실제 슬롯 총수(툴팁상 7칸 예상), 추가 부적과 세트 구성, 이전 문장 보관 여부.
+- 원본 업로드 미완료: `AIMemory/evidence/스크린샷 2026-12-17 150227.webp`, 원본 33,778바이트, SHA256 `bda2e684747044f95852b89abd0edaa796532749f94b82960960bc37d4480736`. 원본 바이트를 연결 도구로 전달할 수 없어 다음 로컬 AI가 파일을 추가하고 SHA256 목록을 갱신해야 한다. 기존 이미지 100개는 유지.
