@@ -62,3 +62,9 @@
 - **작업 내용**: 활성 창 포커스 체크(`_is_game_foreground`), GUI 실행 문구 수정(`인게임 버프 별도 확인`), 실행 중 탭 전환 시 자동 정지, 눈보라 GUI 라벨(`4번 눈보라`/`좌클릭 히드라`/`1→3→2→좌→우→4`) 정정, `0.25초(상한 ~3.45회/초)` 표기 및 `math.isfinite` 검증 추가, EXE 재빌드
 - **변경한 파일**: `macro/main.py`, `AIMemory/MACRO_FIX_REPORT.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 사용자 인게임 수동 검증(TEST-14)
+
+
+### 2026-12-17 KST · ChatGPT — 안전장치 후속 검토
+- 기준 b0ba2fe. Antigravity의 ENGINE_SAFETY_CHECK_PASSED/EXE 빌드 성공 보고 확인. GUI 문구, 포커스 검사, 탭 정지, 단축키 라벨, GUI isfinite 반영 확인.
+- 남은 안전 문제: 포커스 검사 예외 시 True 및 제목 부분일치, 정상 return 시 running/UI 상태 잔류 가능, 작업자 재시작 경합, 수동 텔포 전역 훅의 포커스 제한 부재, 설정 파일 로드 유효성 검사. 실제 버프 상태 미확인. TEST_REPORT 미갱신 및 안전 검사 재현 자료 미확인.
+- 상세 MACRO_SAFETY_REVIEW_2026-12-17.md. 코드·EXE 변경 없이 정적 검토만 수행. TEST-14 실게임 수동 검증과 150227.webp 원본 업로드는 별도 미결.
