@@ -172,3 +172,8 @@
 ### 2026-12-17 KST · ChatGPT — 장갑 담금질 감전 피해 확인
 - 사용자가 담금질 후보 감전 피해를 확인함. 시즌16 D4Guides 감전 피해 기본 범위 +20~40%, 장갑 가능: https://d4guides.gg/en/database/affixes/shock-damage . D4Guides 및 Icy Veins 공전 구상 번개 가이드 모두 장갑 극대화 피해 담금질 권장: https://d4guides.gg/en/build/sorcerer-ball-lightning?v=push ; https://www.icy-veins.com/d4/guides/ball-lightning-sorcerer-build/ .
 - 현재 극대화 피해 +73% 담금질 유지 권장. 독 저항 +3025는 일반 속성으로 담금질과 구분. 실제 변경 없음. 전체 극확 및 피해 합산값 미확인으로 실제 DPS 우열 단정하지 않음.
+
+
+### 2026-12-17 16:57 KST · ChatGPT — 호라드림 문장 비교
+- 사용자 화면: 영광의 저항 장착(모저9%, 케인 극확4%), 방출의 저항 후보(모저8.5%, 케인 감전 기술 공격력10%[x] 최대). 구상 번개용 방출 우선 추천, 기존 문장 보관. 실제 교체 및 전체 극확/저항/피해 실측 미확인. 장착 정본은 유지, 후보 기록만 추가.
+- 원본 스크린샷 2026-12-17 165737.webp (782×412, 50,268바이트, SHA256 a326cbfb471a5c90eff91c9b697f0c816c1633e0b5dc78d76771a9a5c69a3d09); 이미지 업로드 미완료. 장비 프로필·인벤토리·인계 기록 갱신. 소스/설정 변경 없음.
