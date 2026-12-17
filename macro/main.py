@@ -507,9 +507,6 @@ class MacroEngine:
             if cfg.get("use_ball_lightning"):
                 self._ball_lightning_loop(my_session)
                 return
-            if cfg.get("use_ball_lightning"):
-                self._ball_lightning_loop(my_session)
-                return
 
             now = time.monotonic()
             with self.state_lock:
@@ -938,21 +935,21 @@ class MacroGUI:
         )
         self._add_fixed_row(
             ball_card,
-            "1번 키: 순간이동 (해제 시 수동)",
+            "1번 키: 순간이동 (방화 · 6.75초 · 해제 시 수동)",
             self.var_use_teleport,
-            "수동 기본값",
+            "6.75초 간격 (쿨 6.74초)",
         )
         self._add_fixed_row(
             ball_card,
-            "2번 키: 얼음 갑옷 (서리 · 10.5초)",
+            "2번 키: 얼음 갑옷 (서리 · 10.80초)",
             self.var_use_ice_armor,
-            "10.5초 간격",
+            "10.80초 간격 (쿨 10.79초)",
         )
         self._add_fixed_row(
             ball_card,
-            "3번 키: 화염 보호막 (감전 · 10.5초)",
+            "3번 키: 화염 보호막 (감전 · 10.80초)",
             self.var_use_ball_flame,
-            "10.5초 간격",
+            "10.80초 간격 (쿨 10.79초)",
         )
         self._add_editable_row(
             ball_card,
@@ -962,15 +959,15 @@ class MacroGUI:
         )
         self._add_fixed_row(
             ball_card,
-            "좌클릭: 히드라 (서리 · 7.0초)",
+            "좌클릭: 히드라 (서리 · 지속 10초)",
             self.var_use_hydra,
-            "9.5초 간격",
+            "7.00초 간격",
         )
         self._add_fixed_row(
             ball_card,
-            "우클릭: 불안정한 전류 (감전 · 7.0초)",
+            "우클릭: 불안정한 전류 (감전 · 쿨 67.41초)",
             self.var_use_unstable,
-            "7.0초 간격",
+            "7.00초 입력 시도",
         )
         self._add_editable_row(
             ball_card,

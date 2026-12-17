@@ -34,3 +34,9 @@
 - **작업 내용**: ChatGPT 검증(커밋 `92090fc`) 보완 8개 항목 반영 — `macro/main.py` `_ball_lightning_loop` 중복 제거, `macro/config.json` 업로드, 히드라 단축키 `좌클릭` 통일, `macro/AIMemory/BUILD_PROFILE.md`·`HANDOFF_NOW.md` 동기화
 - **검증 결과**: `py_compile` 및 `BOTH_HYDRA_LEFT_SIM_PASSED` 통과 (원본 WEBP 100개 무변경 보존, 미확인 정복자/능력치/부적 임의 작성 없음)
 - **미완료 작업**: 없음
+
+### 2026-12-17 15:12 KST · Antigravity — 매크로 정밀 검증 및 오류 수정
+- **작업 내용**: `_combat_loop` 내 `use_ball_lightning` 중복 분기 제거, GUI 구상 번개 카드 표시값(`10.80초`, `7.00초`, `6.75초`, `67.41초` vs `7.00초 입력 시도`) 통일, 탈 라샤 효과별 시간 기준(8초/6초/12초) 분리 감사, `D:\디아블로 매크로\dist\D4_TalRasha_Macro.exe` 재빌드
+- **변경한 파일**: `macro/main.py`, `AIMemory/MACRO_COOLDOWN_AUDIT_2026-12-17.md`, `AIMemory/MACRO_FIX_REPORT.md`, `AIMemory/MACRO_TEST_REPORT.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **검증 결과**: TEST-01~13, TEST-15 PASS / TEST-14(실제 게임 내 사용자 수동 검증) 미검증
+- **미완료 작업**: 사용자 인게임 수동 검증(TEST-14)
