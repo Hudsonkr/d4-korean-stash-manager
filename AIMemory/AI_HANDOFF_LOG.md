@@ -34,3 +34,8 @@
 - **작업 내용**: ChatGPT 검증(커밋 `92090fc`) 보완 8개 항목 반영 — `macro/main.py` `_ball_lightning_loop` 중복 제거, `macro/config.json` 업로드, 히드라 단축키 `좌클릭` 통일, `macro/AIMemory/BUILD_PROFILE.md`·`HANDOFF_NOW.md` 동기화
 - **검증 결과**: `py_compile` 및 `BOTH_HYDRA_LEFT_SIM_PASSED` 통과 (원본 WEBP 100개 무변경 보존, 미확인 정복자/능력치/부적 임의 작성 없음)
 - **미완료 작업**: 없음
+
+
+### 2026-12-17 KST · ChatGPT — 탈 라샤 3중첩 정적 검증
+- `MACRO_COOLDOWN_AUDIT_2026-12-17.md`에 구상 번개/눈보라 입력 간격 및 쿨타임 계산, 단축키/GUI 불일치, 시전 성공 확인 부재, config.json 누락을 기록.
+- 검증 기준 2a1418c. 실제 게임 3중첩 가동률은 미측정. 매크로 코드는 변경하지 않음.
