@@ -92,3 +92,9 @@
 - 기준 b1320ea. DiagnosticLogger, JSONL/CSV 헤더/요약 MD, GUI 체크박스·폴더 버튼 및 입력 통계 소스 반영 확인. VIRTUAL_DIAG_LOG_TESTS_PASSED/EXE 빌드는 보고 확인이며 독립 실행은 하지 않음.
 - 보완: 수동 정지/종료 시 세션 ID 변경으로 강제 이동 키 해제 누락 가능(P0), 관찰 CSV 헤더만 생성/요약 UNKNOWN 고정, 5MB 도달 시 조용한 기록 절단, 시작 설정·버전 및 이벤트 범위 부족, 체크박스는 세션 시작 시 적용. 실제 중첩 계산·TEST-14 미완료.
 - 상세 MACRO_RUNTIME_LOG_REVIEW_2026-12-17.md. 진단/사용자 수동 관찰 및 안전 검증 목적, 자동 입력 피드백 금지. 이번에는 소스와 EXE를 변경하지 않음.
+
+### 2026-12-17 15:36 KST · Antigravity — 403a6f1 후속 P0 정지 키 해제·로그 완전성·테스트 소스 보완
+- **작업 내용**: `stop_macro()`/`shutdown()`/`start_macro()`에서 `release_force_move()` 직접 호출로 `=` 키 해제 보장, 5MB 로그 절단 시 누락 건수 표기 및 `SESSION_STOP` 강제 기록, `SESSION_START` 설정 메타 및 요약 내 `OS 입력 전송 완료 시각 기준` 명시, 실행 중 `use_diag_log` 변경 안내 추가, 재현 가능한 `macro/test_macro.py` 작성 및 EXE 재빌드
+- **변경한 파일**: `macro/main.py`, `macro/test_macro.py`, `AIMemory/MACRO_TEST_REPORT.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **검증 결과**: `python -m unittest -v test_macro.py` (4/4 PASS) / `TEST-14`(실제 게임 내 사용자 수동 검증) 미검증
+- **미완료 작업**: 사용자 인게임 수동 검증(TEST-14)

@@ -217,6 +217,8 @@ class DiagnosticLogger:
                 self._start_kst = self._now_kst_iso()
                 self._mode = self.resolve_mode(cfg)
                 self._bytes_written = 0
+                self._truncated = False
+                self._dropped_events = 0
                 self._last_sent_mono.clear()
                 self._stats.clear()
                 self._blocked_count = 0
@@ -227,6 +229,11 @@ class DiagnosticLogger:
                 with open(self._obs_path, "w", encoding="utf-8", newline="") as f:
                     f.write("timestamp_kst,elapsed_ms,skill,cast_observed,tooltip_cooldown_s,stack_observed,evidence_ref,note\n")
 
+                start_meta = (
+                    f"force_move={bool(cfg.get('use_force_move'))},"
+                    f"ball={cfg.get('interval_ball')},"
+                    f"bliz={cfg.get('interval_blizzard')}"
+                )
                 self._write_event_locked(
                     session_id=session_id,
                     mode=self._mode,
@@ -237,6 +244,7 @@ class DiagnosticLogger:
                     observed_input_interval_ms=None,
                     dispatch_result="NONE",
                     reason="USER_START",
+                    evidence_ref=start_meta,
                 )
             except Exception as exc:
                 self.last_error = f"로그 시작 실패: {type(exc).__name__}"
@@ -319,7 +327,9 @@ class DiagnosticLogger:
     ) -> None:
         if self._event_file is None:
             return
-        if self._bytes_written >= self.MAX_FILE_BYTES:
+        if self._bytes_written >= self.MAX_FILE_BYTES and event_type != "SESSION_STOP":
+            self._truncated = True
+            self._dropped_events += 1
             return
         cur = time.monotonic() if now_mono is None else now_mono
         rec = {
@@ -377,6 +387,8 @@ class DiagnosticLogger:
             f"- 정지 사유: `{reason}`",
             f"- 입력 차단 횟수: `{self._blocked_count}`",
             f"- 입력 오류 횟수: `{self._error_count}`",
+            f"- 로그 절단 여부: `{'YES (누락 ' + str(self._dropped_events) + '건)' if self._truncated else 'NO'}`",
+            "- 통계 기준: `OS 입력 전송 완료 시각 기준` (게임 내 실제 시전·버프 시각과 별개)",
             "- 관찰된 기술 성공률: `UNKNOWN` (수동 관찰 기록 없음 · `cast_observed=null`)",
             "- 탈 라샤 3중첩 유지율: `UNKNOWN` (수동 관찰 기록 없음 · `stack_observed=null`)",
             "- 탈 라샤 효과 시간 기준 분리: 고유 반지 8초 / 부적 2세트 6초 / 부적 3세트 12초",
@@ -460,6 +472,7 @@ class MacroEngine:
             prev_worker = self._worker
             self.running = False
             self.session_id += 1
+            self.release_force_move()
         if prev_worker is not None and prev_worker.is_alive():
             prev_worker.join(timeout=0.3)
         with self.state_lock:
@@ -492,6 +505,7 @@ class MacroEngine:
             self._stop_reason = reason
             self.running = False
             self.session_id += 1
+            self.release_force_move()
             new_session = self.session_id
         self.logger.stop_session(cur_session, reason)
         return new_session
@@ -502,6 +516,7 @@ class MacroEngine:
             self._alive = False
             self.running = False
             self.session_id += 1
+            self.release_force_move()
             worker = self._worker
         self.logger.stop_session(cur_session, "SHUTDOWN")
         if worker is not None and worker.is_alive():
@@ -1665,7 +1680,11 @@ class MacroGUI:
         self.config["use_unstable"] = self.var_use_unstable.get()
         self.config["use_hydra"] = self.var_use_hydra.get()
         self.config["use_sound"] = self.var_use_sound.get()
-        self.config["use_diag_log"] = self.var_use_diag_log.get()
+        prev_diag = bool(self.config.get("use_diag_log", True))
+        new_diag = self.var_use_diag_log.get()
+        self.config["use_diag_log"] = new_diag
+        if self.engine.is_running() and new_diag != prev_diag:
+            self.var_validation_msg.set("진단 로그 설정은 다음 시작부터 적용됩니다.")
         self.engine.update_config(self.config)
         save_config(self.config_path, self.config)
 

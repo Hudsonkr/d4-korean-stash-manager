@@ -37,3 +37,12 @@
 | 입력 차단(`INPUT_BLOCKED`)·오류(`INPUT_ERROR`)·탈 라샤 효과 분리(8초/6초/12초) | PASS | 요약 보고서 카운트 및 문구 검증 통과 |
 | 개인정보·창 제목 제외 및 기존 안전장치 유지 | PASS | 스키마 내 창 제목/계정 정보 미포함 |
 | GUI 진단 로그 체크박스(`var_use_diag_log`) 및 `로그 폴더 열기` 버튼 | PASS | 정적 반영 및 EXE 재빌드 완료 |
+
+## 정지 키 해제 보장 및 로그 완전성 테스트 (2026-12-17 15:36 KST, 403a6f1 후속)
+- 재현 가능 테스트 소스 추가: `macro/test_macro.py` (`unittest`, 실제 OS 입력 없는 `DummyController` 사용)
+- 검증 항목:
+  1. `stop_macro()` / `shutdown()` 호출 시 세션 ID 증가와 무관하게 `=` 강제 이동 키 `release('=')` 직접 보장 (`PASS`)
+  2. `_is_game_foreground()` 예외 시 `False` 입력 차단 (`PASS`)
+  3. `load_config()` 비정상 숫자(`NaN`/`inf`/`bool`) 및 문자열 boolean 방어 (`PASS`)
+  4. `DiagnosticLogger` 5MB 절단 시 누락 건수 카운트, `SESSION_STOP` 강제 기록, `SESSION_START` 설정 메타, `OS 입력 전송 완료 시각 기준` 명시 (`PASS`)
+  5. `use_diag_log` 실행 중 변경 시 다음 시작 적용 안내 추가 및 EXE 재빌드 (`PASS`)
