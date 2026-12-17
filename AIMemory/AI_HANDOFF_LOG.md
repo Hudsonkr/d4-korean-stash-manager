@@ -80,3 +80,9 @@
 - 사용자 지시: 쿨타임과 중첩 분석을 위한 매크로 실행 로그 필요.
 - 기준 a0ec8d0. 지속적인 실행 로그 구현은 확인되지 않음. `MACRO_RUNTIME_LOG_REQUIREMENTS.md`에 세션별 입력 이벤트, 수동 게임 관찰, 로그 스키마, 진단 요약 및 테스트/공유 기준 기록.
 - 입력 전송 성공과 실제 게임 발동/중첩은 구분하고 관찰 없는 값은 UNKNOWN. 진단 목적이며 자동사냥 피드백 기능 추가 금지. 이번에는 요구사항 문서만 커밋, 실제 코드 구현/EXE 빌드 및 TEST-14는 미완료.
+
+### 2026-12-17 15:29 KST · Antigravity — 매크로 실행 진단 로그 기능 구현 (6870966)
+- **작업 내용**: `DiagnosticLogger` 추가 (`logs/<날짜_세션ID>_events.jsonl`, `_observations.csv`, `_summary.md`), GUI에 `진단 로그 기록 (logs/)` 체크박스 및 `로그 폴더 열기` 버튼 추가, 종료 시 종합 요약 보고서(`UNKNOWN` 구분 및 탈 라샤 8초/6초/12초 분리) 자동 저장, EXE 재빌드
+- **변경한 파일**: `macro/main.py`, `AIMemory/MACRO_TEST_REPORT.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **검증 결과**: `VIRTUAL_DIAG_LOG_TESTS_PASSED` 통과 / `TEST-14`(실제 게임 내 사용자 수동 검증) 미검증
+- **미완료 작업**: 사용자 인게임 수동 검증(TEST-14)

@@ -27,3 +27,13 @@
 | 워커 종료·창 이탈 시 GUI 상태 동기화 (`_poll_engine_status` 200ms) | PASS | 정적 확인 및 `_combat_loop` `finally`에서 `running=False`·`release_force_move` 보장 |
 | EXE 재빌드 (`D4_TalRasha_Macro.exe`) | PASS | `build_exe.bat` 정상 빌드 |
 | 실제 게임 수동 3중첩·포커스 이탈 검증 (`TEST-14`) | 미검증 | 사용자 인게임 수동 확인 필요 |
+
+## 진단 로그 기능 가상 이벤트 테스트 결과 (2026-12-17 15:29 KST, 6870966 후속)
+| 검증 항목 | 결과 | 근거 |
+|---|---|---|
+| 로그 파일 3종 생성 (`_events.jsonl`, `_observations.csv`, `_summary.md`) | PASS | 가상 이벤트 테스트로 2세션 파일 6개 생성 확인 |
+| 세션 분리(`s1` vs `s2`) 및 시간 순서(`timestamp_kst` +09:00, `elapsed_ms` 단조 증가) | PASS | `VIRTUAL_DIAG_LOG_TESTS_PASSED` 통과 |
+| 이벤트 스키마 14개 필수 필드 누락 없음 및 `cast_observed`/`stack_observed`=`null` | PASS | 관찰 미입력 시 `null` 및 요약 `UNKNOWN` 확인 |
+| 입력 차단(`INPUT_BLOCKED`)·오류(`INPUT_ERROR`)·탈 라샤 효과 분리(8초/6초/12초) | PASS | 요약 보고서 카운트 및 문구 검증 통과 |
+| 개인정보·창 제목 제외 및 기존 안전장치 유지 | PASS | 스키마 내 창 제목/계정 정보 미포함 |
+| GUI 진단 로그 체크박스(`var_use_diag_log`) 및 `로그 폴더 열기` 버튼 | PASS | 정적 반영 및 EXE 재빌드 완료 |

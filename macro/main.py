@@ -1,6 +1,7 @@
 # 디아블로 4 원소술사 탈 라샤·명멸걸음 완전 전자동 매크로 GUI 애플리케이션
 
 import ctypes
+import datetime
 import json
 import math
 import os
@@ -38,6 +39,7 @@ DEFAULT_CONFIG = {
     "use_unstable": True,
     "use_hydra": True,
     "use_sound": True,
+    "use_diag_log": True,
     "interval_blizzard": 0.30,
     "interval_ball": 0.25,
     "interval_evade": 1.6,
@@ -122,10 +124,293 @@ def save_config(config_path: str, cfg: dict) -> None:
                 pass
 
 
+KST_TZ = datetime.timezone(datetime.timedelta(hours=9))
+
+SKILL_META_BALL = {
+    "1": ("순간이동", "방화", 6750),
+    "2": ("얼음 갑옷", "서리", 10800),
+    "3": ("화염 보호막", "감전", 10800),
+    "4": ("구상 번개", "감전", None),
+    "Button.left": ("히드라", "서리", 7000),
+    "Button.right": ("불안정한 전류", "감전", 7000),
+    "Key.space": ("피하기", "기동력", None),
+}
+
+SKILL_META_BLIZZARD = {
+    "1": ("순간이동", "방화", 7000),
+    "2": ("얼음 갑옷", "서리", 7000),
+    "3": ("사역마", "방화", 7000),
+    "4": ("눈보라", "감전", None),
+    "Button.left": ("히드라", "서리", 7000),
+    "Button.right": ("불안정한 전류", "감전", 7000),
+    "Key.space": ("피하기", "기동력", None),
+}
+
+
+class DiagnosticLogger:
+    """매크로 실행 진단용 JSONL 이벤트, 관찰 CSV 템플릿, 종료 요약 보고서를 안전하게 기록한다."""
+
+    MAX_FILE_BYTES = 5 * 1024 * 1024
+
+    def __init__(self, base_dir: str | None = None):
+        self.base_dir = base_dir or get_app_dir()
+        self.logs_dir = os.path.join(self.base_dir, "logs")
+        self._lock = threading.Lock()
+        self._active_session = None
+        self._start_mono = 0.0
+        self._start_kst = ""
+        self._mode = ""
+        self._events_path = ""
+        self._obs_path = ""
+        self._summary_path = ""
+        self._event_file = None
+        self._bytes_written = 0
+        self._last_sent_mono: dict[str, float] = {}
+        self._stats: dict[str, dict] = {}
+        self._blocked_count = 0
+        self._error_count = 0
+        self.last_error = ""
+
+    @staticmethod
+    def _now_kst_iso() -> str:
+        return datetime.datetime.now(KST_TZ).isoformat(timespec="milliseconds")
+
+    @staticmethod
+    def resolve_mode(cfg: dict) -> str:
+        if cfg.get("use_ball_lightning"):
+            return "ball_lightning"
+        if cfg.get("use_walk_mode"):
+            return "blizzard_walk"
+        if cfg.get("use_telpo_rush"):
+            return "blizzard_telpo_rush"
+        if cfg.get("use_manual_telpo"):
+            return "blizzard_manual_telpo"
+        return "blizzard_auto"
+
+    @staticmethod
+    def resolve_skill_meta(key_str: str, mode: str, cfg: dict) -> tuple[str, str, int | None]:
+        table = SKILL_META_BALL if mode == "ball_lightning" else SKILL_META_BLIZZARD
+        skill, elem, fixed_ms = table.get(key_str, (key_str, "UNKNOWN", None))
+        if fixed_ms is not None:
+            return skill, elem, fixed_ms
+        if key_str == "4":
+            sec = cfg.get("interval_ball" if mode == "ball_lightning" else "interval_blizzard", 0.25)
+            return skill, elem, int(round(float(sec) * 1000))
+        if key_str == "Key.space":
+            return skill, elem, int(round(float(cfg.get("interval_evade", 1.6)) * 1000))
+        return skill, elem, None
+
+    def start_session(self, session_id: int, cfg: dict) -> None:
+        if not cfg.get("use_diag_log", True):
+            return
+        with self._lock:
+            self._close_locked()
+            try:
+                os.makedirs(self.logs_dir, exist_ok=True)
+                stamp = datetime.datetime.now(KST_TZ).strftime("%Y%m%d_%H%M%S")
+                prefix = os.path.join(self.logs_dir, f"{stamp}_s{session_id}")
+                self._events_path = f"{prefix}_events.jsonl"
+                self._obs_path = f"{prefix}_observations.csv"
+                self._summary_path = f"{prefix}_summary.md"
+                self._active_session = session_id
+                self._start_mono = time.monotonic()
+                self._start_kst = self._now_kst_iso()
+                self._mode = self.resolve_mode(cfg)
+                self._bytes_written = 0
+                self._last_sent_mono.clear()
+                self._stats.clear()
+                self._blocked_count = 0
+                self._error_count = 0
+                self.last_error = ""
+
+                self._event_file = open(self._events_path, "a", encoding="utf-8")
+                with open(self._obs_path, "w", encoding="utf-8", newline="") as f:
+                    f.write("timestamp_kst,elapsed_ms,skill,cast_observed,tooltip_cooldown_s,stack_observed,evidence_ref,note\n")
+
+                self._write_event_locked(
+                    session_id=session_id,
+                    mode=self._mode,
+                    event_type="SESSION_START",
+                    skill="",
+                    element="",
+                    configured_interval_ms=None,
+                    observed_input_interval_ms=None,
+                    dispatch_result="NONE",
+                    reason="USER_START",
+                )
+            except Exception as exc:
+                self.last_error = f"로그 시작 실패: {type(exc).__name__}"
+                self._close_locked()
+
+    def log_event(
+        self,
+        session_id: int,
+        event_type: str,
+        skill: str = "",
+        element: str = "",
+        configured_interval_ms: int | None = None,
+        dispatch_result: str = "NONE",
+        reason: str = "",
+        cast_observed=None,
+        stack_observed=None,
+        evidence_ref: str = "",
+    ) -> None:
+        with self._lock:
+            if self._active_session != session_id or self._event_file is None:
+                return
+            try:
+                now_mono = time.monotonic()
+                observed_ms = None
+                if event_type == "INPUT_SENT" and skill:
+                    prev = self._last_sent_mono.get(skill)
+                    if prev is not None:
+                        observed_ms = round((now_mono - prev) * 1000.0, 2)
+                    self._last_sent_mono[skill] = now_mono
+                    st = self._stats.setdefault(
+                        skill,
+                        {
+                            "element": element,
+                            "configured_ms": configured_interval_ms,
+                            "count": 0,
+                            "intervals": [],
+                        },
+                    )
+                    st["count"] += 1
+                    if observed_ms is not None:
+                        st["intervals"].append(observed_ms)
+                elif event_type == "INPUT_BLOCKED":
+                    self._blocked_count += 1
+                elif event_type in ("INPUT_ERROR", "ERROR"):
+                    self._error_count += 1
+
+                self._write_event_locked(
+                    session_id=session_id,
+                    mode=self._mode,
+                    event_type=event_type,
+                    skill=skill,
+                    element=element,
+                    configured_interval_ms=configured_interval_ms,
+                    observed_input_interval_ms=observed_ms,
+                    dispatch_result=dispatch_result,
+                    reason=reason,
+                    cast_observed=cast_observed,
+                    stack_observed=stack_observed,
+                    evidence_ref=evidence_ref,
+                    now_mono=now_mono,
+                )
+            except Exception as exc:
+                self.last_error = f"로그 기록 실패: {type(exc).__name__}"
+
+    def _write_event_locked(
+        self,
+        session_id: int,
+        mode: str,
+        event_type: str,
+        skill: str,
+        element: str,
+        configured_interval_ms: int | None,
+        observed_input_interval_ms: float | None,
+        dispatch_result: str,
+        reason: str,
+        cast_observed=None,
+        stack_observed=None,
+        evidence_ref: str = "",
+        now_mono: float | None = None,
+    ) -> None:
+        if self._event_file is None:
+            return
+        if self._bytes_written >= self.MAX_FILE_BYTES:
+            return
+        cur = time.monotonic() if now_mono is None else now_mono
+        rec = {
+            "session_id": session_id,
+            "timestamp_kst": self._now_kst_iso(),
+            "elapsed_ms": round((cur - self._start_mono) * 1000.0, 2),
+            "mode": mode,
+            "event_type": event_type,
+            "skill": skill,
+            "element": element,
+            "configured_interval_ms": configured_interval_ms,
+            "observed_input_interval_ms": observed_input_interval_ms,
+            "dispatch_result": dispatch_result,
+            "reason": reason,
+            "cast_observed": cast_observed,
+            "stack_observed": stack_observed,
+            "evidence_ref": evidence_ref,
+        }
+        line = json.dumps(rec, ensure_ascii=False) + "\n"
+        self._event_file.write(line)
+        self._event_file.flush()
+        self._bytes_written += len(line.encode("utf-8"))
+
+    def stop_session(self, session_id: int, reason: str = "USER_STOP") -> None:
+        with self._lock:
+            if self._active_session != session_id:
+                return
+            try:
+                self._write_event_locked(
+                    session_id=session_id,
+                    mode=self._mode,
+                    event_type="SESSION_STOP",
+                    skill="",
+                    element="",
+                    configured_interval_ms=None,
+                    observed_input_interval_ms=None,
+                    dispatch_result="NONE",
+                    reason=reason,
+                )
+                self._write_summary_locked(session_id, reason)
+            except Exception as exc:
+                self.last_error = f"요약 저장 실패: {type(exc).__name__}"
+            finally:
+                self._close_locked()
+
+    def _write_summary_locked(self, session_id: int, reason: str) -> None:
+        if not self._summary_path:
+            return
+        lines = [
+            f"# 매크로 실행 진단 요약 (세션 {session_id})",
+            "",
+            f"- 모드: `{self._mode}`",
+            f"- 시작 시각(KST): `{self._start_kst}`",
+            f"- 종료 시각(KST): `{self._now_kst_iso()}`",
+            f"- 정지 사유: `{reason}`",
+            f"- 입력 차단 횟수: `{self._blocked_count}`",
+            f"- 입력 오류 횟수: `{self._error_count}`",
+            "- 관찰된 기술 성공률: `UNKNOWN` (수동 관찰 기록 없음 · `cast_observed=null`)",
+            "- 탈 라샤 3중첩 유지율: `UNKNOWN` (수동 관찰 기록 없음 · `stack_observed=null`)",
+            "- 탈 라샤 효과 시간 기준 분리: 고유 반지 8초 / 부적 2세트 6초 / 부적 3세트 12초",
+            "",
+            "## 기술별 입력 통계 (OS 입력 전송 기준 · 실제 발동과 별개)",
+            "",
+            "| 기술 | 원소 | 입력 횟수 | 설정 간격(ms) | 실측 평균(ms) | 최소(ms) | 최대(ms) |",
+            "|---|---|---:|---:|---:|---:|---:|",
+        ]
+        for skill, st in self._stats.items():
+            ivs = st["intervals"]
+            avg_s = f"{sum(ivs)/len(ivs):.1f}" if ivs else "-"
+            min_s = f"{min(ivs):.1f}" if ivs else "-"
+            max_s = f"{max(ivs):.1f}" if ivs else "-"
+            cfg_ms = str(st["configured_ms"]) if st["configured_ms"] is not None else "-"
+            lines.append(f"| {skill} | {st['element']} | {st['count']} | {cfg_ms} | {avg_s} | {min_s} | {max_s} |")
+        with open(self._summary_path, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+
+    def _close_locked(self) -> None:
+        if self._event_file is not None:
+            try:
+                self._event_file.flush()
+                self._event_file.close()
+            except Exception:
+                pass
+            self._event_file = None
+        self._active_session = None
+
+
 class MacroEngine:
     """세션 토큰(session_id) 기반 스레드 격리와 탈 라샤 3중첩 유지 로직을 담당하는 매크로 엔진."""
 
-    def __init__(self, initial_config: dict):
+    def __init__(self, initial_config: dict, log_base_dir: str | None = None):
         self.kb = keyboard.Controller()
         self.ms = mouse.Controller()
 
@@ -136,6 +421,8 @@ class MacroEngine:
         self.running = False
         self.session_id = 0
         self._alive = True
+        self.logger = DiagnosticLogger(log_base_dir)
+        self._stop_reason = "USER_STOP"
 
         self.last_valid_stack_time = 0.0
         self.last_tal_rasha_time = 0.0
@@ -186,7 +473,10 @@ class MacroEngine:
             self._manual_key_held = False
             self._in_tal_rasha_cycle = False
             my_session = self.session_id
+            self._stop_reason = "LOOP_EXIT"
+            cfg_snap = dict(self._config)
 
+        self.logger.start_session(my_session, cfg_snap)
         worker = threading.Thread(
             target=self._combat_loop, args=(my_session,), daemon=True
         )
@@ -195,19 +485,25 @@ class MacroEngine:
         worker.start()
         return my_session
 
-    def stop_macro(self) -> int:
+    def stop_macro(self, reason: str = "USER_STOP") -> int:
         """즉시 running을 해제하고 session_id를 증가시켜 이전 워커의 잔여 입력을 차단한다."""
         with self.state_lock:
+            cur_session = self.session_id
+            self._stop_reason = reason
             self.running = False
             self.session_id += 1
-            return self.session_id
+            new_session = self.session_id
+        self.logger.stop_session(cur_session, reason)
+        return new_session
 
     def shutdown(self) -> None:
         with self.state_lock:
+            cur_session = self.session_id
             self._alive = False
             self.running = False
             self.session_id += 1
             worker = self._worker
+        self.logger.stop_session(cur_session, "SHUTDOWN")
         if worker is not None and worker.is_alive():
             worker.join(timeout=0.5)
 
@@ -260,9 +556,32 @@ class MacroEngine:
                 return True
             time.sleep(min(SMART_SLEEP_STEP, remaining))
 
+    def _log_input_result(
+        self, key_str: str, my_session: int, event_type: str, dispatch_result: str, reason: str = ""
+    ) -> None:
+        cfg = self.get_config_snapshot()
+        mode = self.logger.resolve_mode(cfg)
+        skill, elem, cfg_ms = self.logger.resolve_skill_meta(key_str, mode, cfg)
+        self.logger.log_event(
+            session_id=my_session,
+            event_type=event_type,
+            skill=skill,
+            element=elem,
+            configured_interval_ms=cfg_ms,
+            dispatch_result=dispatch_result,
+            reason=reason,
+        )
+
     def press_key(self, key, my_session: int) -> bool:
         """try...finally로 안전한 키 릴리즈를 보장하며 단일 키를 입력한다."""
-        if not self.is_session_active(my_session) or not self._is_game_foreground():
+        if not self.is_session_active(my_session):
+            return False
+        key_str = str(key)
+        if not self._is_game_foreground():
+            self._log_input_result(key_str, my_session, "INPUT_BLOCKED", "BLOCKED", "FOCUS_LOST")
+            with self.state_lock:
+                if self.session_id == my_session:
+                    self._stop_reason = "FOCUS_LOST"
             return False
         with self.input_lock:
             if not self.is_session_active(my_session):
@@ -272,14 +591,25 @@ class MacroEngine:
                 self.kb.press(key)
                 pressed = True
                 time.sleep(KEY_TAP_HOLD)
+            except Exception as exc:
+                self._log_input_result(key_str, my_session, "INPUT_ERROR", "ERROR", type(exc).__name__)
+                return False
             finally:
                 if pressed:
                     self.kb.release(key)
+        self._log_input_result(key_str, my_session, "INPUT_SENT", "SENT")
         return True
 
     def click_mouse(self, button: mouse.Button, my_session: int) -> bool:
         """try...finally로 안전한 버튼 릴리즈를 보장하며 마우스를 클릭한다."""
-        if not self.is_session_active(my_session) or not self._is_game_foreground():
+        if not self.is_session_active(my_session):
+            return False
+        btn_str = str(button)
+        if not self._is_game_foreground():
+            self._log_input_result(btn_str, my_session, "INPUT_BLOCKED", "BLOCKED", "FOCUS_LOST")
+            with self.state_lock:
+                if self.session_id == my_session:
+                    self._stop_reason = "FOCUS_LOST"
             return False
         with self.input_lock:
             if not self.is_session_active(my_session):
@@ -289,14 +619,25 @@ class MacroEngine:
                 self.ms.press(button)
                 pressed = True
                 time.sleep(KEY_TAP_HOLD)
+            except Exception as exc:
+                self._log_input_result(btn_str, my_session, "INPUT_ERROR", "ERROR", type(exc).__name__)
+                return False
             finally:
                 if pressed:
                     self.ms.release(button)
+        self._log_input_result(btn_str, my_session, "INPUT_SENT", "SENT")
         return True
 
     def shift_click_mouse(self, button: mouse.Button, my_session: int) -> bool:
         """Shift를 누른 채 클릭해 이동 중에도 제자리 즉시 시전을 보장한다."""
-        if not self.is_session_active(my_session) or not self._is_game_foreground():
+        if not self.is_session_active(my_session):
+            return False
+        btn_str = str(button)
+        if not self._is_game_foreground():
+            self._log_input_result(btn_str, my_session, "INPUT_BLOCKED", "BLOCKED", "FOCUS_LOST")
+            with self.state_lock:
+                if self.session_id == my_session:
+                    self._stop_reason = "FOCUS_LOST"
             return False
         with self.input_lock:
             if not self.is_session_active(my_session):
@@ -309,11 +650,15 @@ class MacroEngine:
                 self.ms.press(button)
                 btn_pressed = True
                 time.sleep(KEY_TAP_HOLD)
+            except Exception as exc:
+                self._log_input_result(btn_str, my_session, "INPUT_ERROR", "ERROR", type(exc).__name__)
+                return False
             finally:
                 if btn_pressed:
                     self.ms.release(button)
                 if shift_pressed:
                     self.kb.release(keyboard.Key.shift)
+        self._log_input_result(btn_str, my_session, "INPUT_SENT", "SENT")
         return True
 
     def manual_key_down(self) -> None:
@@ -650,13 +995,20 @@ class MacroEngine:
 
                 if not self.smart_sleep(0.02, my_session):
                     return
-        except Exception:
-            pass
+        except Exception as exc:
+            with self.state_lock:
+                if self.session_id == my_session:
+                    self._stop_reason = f"ERROR:{type(exc).__name__}"
+            self.logger.log_event(my_session, "ERROR", dispatch_result="ERROR", reason=type(exc).__name__)
         finally:
+            stop_reason = None
             with self.state_lock:
                 if self.session_id == my_session:
                     self.running = False
+                    stop_reason = self._stop_reason
                     self.release_force_move()
+            if stop_reason is not None:
+                self.logger.stop_session(my_session, stop_reason)
 
 
 class StatusOverlay:
@@ -779,6 +1131,7 @@ class MacroGUI:
         self.var_use_unstable = tk.BooleanVar(value=self.config["use_unstable"])
         self.var_use_hydra = tk.BooleanVar(value=self.config["use_hydra"])
         self.var_use_sound = tk.BooleanVar(value=self.config["use_sound"])
+        self.var_use_diag_log = tk.BooleanVar(value=self.config.get("use_diag_log", True))
 
         self.var_int_blizzard = tk.StringVar(value=f"{self.config['interval_blizzard']}")
         self.var_int_ball = tk.StringVar(value=f"{self.config['interval_ball']}")
@@ -802,6 +1155,7 @@ class MacroGUI:
             self.var_use_unstable,
             self.var_use_hydra,
             self.var_use_sound,
+            self.var_use_diag_log,
         ):
             var.trace_add("write", self._on_option_changed)
 
@@ -821,7 +1175,18 @@ class MacroGUI:
         cur_running = self.engine.is_running()
         if cur_running != self._last_ui_running:
             self._update_status_ui(cur_running)
+        if self.engine.logger.last_error and not self.var_validation_msg.get():
+            self.var_validation_msg.set(self.engine.logger.last_error)
         self.root.after(200, self._poll_engine_status)
+
+    def _open_logs_folder(self) -> None:
+        logs_dir = self.engine.logger.logs_dir
+        try:
+            os.makedirs(logs_dir, exist_ok=True)
+            if os.name == "nt":
+                os.startfile(logs_dir)
+        except Exception as exc:
+            self.var_validation_msg.set(f"로그 폴더 열기 실패: {type(exc).__name__}")
 
     def _build_ui(self) -> None:
         outer = tk.Frame(self.root, bg=self.BG_MAIN, padx=16, pady=14)
@@ -1121,6 +1486,25 @@ class MacroGUI:
 
         footer = tk.Frame(outer, bg=self.BG_MAIN)
         footer.pack(fill="x")
+        diag_bar = tk.Frame(footer, bg=self.BG_MAIN)
+        diag_bar.pack(fill="x", pady=(0, 4))
+        self._create_checkbox(
+            diag_bar, "진단 로그 기록 (logs/)", self.var_use_diag_log
+        ).pack(side="left")
+        tk.Button(
+            diag_bar,
+            text="로그 폴더 열기",
+            font=("Malgun Gothic", 8, "bold"),
+            fg=self.FG_TEXT,
+            bg=self.BG_INPUT,
+            activebackground=self.BG_CARD,
+            activeforeground=self.FG_TEXT,
+            relief="flat",
+            padx=8,
+            pady=2,
+            cursor="hand2",
+            command=self._open_logs_folder,
+        ).pack(side="right")
         tk.Label(
             footer,
             text="※ ` 키 / 휠 클릭: 시작·중지 토글 · F11/F12/F8 지원 · config.json 자동 저장",
@@ -1281,6 +1665,7 @@ class MacroGUI:
         self.config["use_unstable"] = self.var_use_unstable.get()
         self.config["use_hydra"] = self.var_use_hydra.get()
         self.config["use_sound"] = self.var_use_sound.get()
+        self.config["use_diag_log"] = self.var_use_diag_log.get()
         self.engine.update_config(self.config)
         save_config(self.config_path, self.config)
 
