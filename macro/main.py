@@ -450,61 +450,6 @@ class MacroEngine:
                 return
 
     def _ball_lightning_loop(self, my_session: int) -> None:
-        """구상 번개 전용 루프: Shift 정지 없이 1틱당 1스킬씩 분산 시전해 버벅임 없이 부드럽게 동작한다."""
-        last_teleport = 0.0
-        last_flame = 0.0
-        last_ice = 0.0
-        last_hydra = 0.0
-        last_unstable = 0.0
-        last_evade = 0.0
-        last_ball = 0.0
-
-        while self.is_session_active(my_session):
-            cfg = self.get_config_snapshot()
-            self._sync_force_move(bool(cfg.get("use_force_move", False)))
-            now = time.monotonic()
-            acted = False
-
-            if cfg["use_teleport"] and (now - last_teleport >= 6.9):
-                if not self.press_key("1", my_session):
-                    return
-                last_teleport = time.monotonic()
-                acted = True
-            elif cfg["use_tal_rasha"] and (now - last_flame >= 10.5):
-                if not self.press_key("3", my_session):
-                    return
-                last_flame = time.monotonic()
-                acted = True
-            elif cfg["use_tal_rasha"] and cfg["use_ice_armor"] and (now - last_ice >= 10.5):
-                if not self.press_key("2", my_session):
-                    return
-                last_ice = time.monotonic()
-                acted = True
-            elif cfg["use_tal_rasha"] and cfg["use_hydra"] and (now - last_hydra >= 9.5):
-                if not self.press_key("4", my_session):
-                    return
-                last_hydra = time.monotonic()
-                acted = True
-            elif cfg["use_tal_rasha"] and cfg["use_unstable"] and (now - last_unstable >= 7.0):
-                if not self.click_mouse(mouse.Button.right, my_session):
-                    return
-                last_unstable = time.monotonic()
-                acted = True
-            elif cfg["use_evade"] and (now - last_evade >= cfg["interval_evade"]):
-                if not self.press_key(keyboard.Key.space, my_session):
-                    return
-                last_evade = time.monotonic()
-                acted = True
-            elif cfg["use_blizzard"] and (now - last_ball >= cfg["interval_blizzard"]):
-                if not self.click_mouse(mouse.Button.left, my_session):
-                    return
-                last_ball = time.monotonic()
-                acted = True
-
-            if not self.smart_sleep(0.05 if acted else 0.02, my_session):
-                return
-
-    def _ball_lightning_loop(self, my_session: int) -> None:
         """구상 번개 전용 루프: 4번(구상 번개) 독립 타이머 + 강제 이동(=) 지원."""
         last_teleport = 0.0
         last_flame = 0.0

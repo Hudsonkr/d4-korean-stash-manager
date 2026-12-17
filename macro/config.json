@@ -1,0 +1,20 @@
+{
+  "use_tal_rasha": true,
+  "use_telpo_rush": false,
+  "use_manual_telpo": false,
+  "use_walk_mode": false,
+  "use_ball_lightning": true,
+  "use_ball_flame": true,
+  "use_force_move": true,
+  "use_blizzard": true,
+  "use_teleport": true,
+  "use_evade": true,
+  "use_ice_armor": true,
+  "use_unstable": true,
+  "use_hydra": true,
+  "use_sound": true,
+  "interval_blizzard": 0.7,
+  "interval_ball": 0.25,
+  "interval_evade": 1.6,
+  "interval_telpo": 0.5
+}

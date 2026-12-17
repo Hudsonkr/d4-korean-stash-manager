@@ -18,3 +18,8 @@
 - **작업 내용**: 최신 장착 정보(`티리엘의 권능 ★`·6스킬 쿨다운) 및 매크로 전체 자료(`macro/` 폴더: `main.py`, `config.json`, `build_exe.bat`, `requirements.txt`, `AIMemory/`)를 GitHub `master`에 커밋 및 푸시
 - **변경한 파일**: `macro/*`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-17 15:05 KST · Antigravity
+- **작업 내용**: ChatGPT 검증(커밋 `92090fc`) 보완 8개 항목 반영 — `macro/main.py` `_ball_lightning_loop` 중복 제거, `macro/config.json` 업로드, 히드라 단축키 `좌클릭` 통일, `macro/AIMemory/BUILD_PROFILE.md`·`HANDOFF_NOW.md` 동기화
+- **검증 결과**: `py_compile` 및 `BOTH_HYDRA_LEFT_SIM_PASSED` 통과 (원본 WEBP 100개 무변경 보존, 미확인 정복자/능력치/부적 임의 작성 없음)
+- **미완료 작업**: 없음
