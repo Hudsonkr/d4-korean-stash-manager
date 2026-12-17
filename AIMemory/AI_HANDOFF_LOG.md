@@ -35,6 +35,10 @@
 - **검증 결과**: `py_compile` 및 `BOTH_HYDRA_LEFT_SIM_PASSED` 통과 (원본 WEBP 100개 무변경 보존, 미확인 정복자/능력치/부적 임의 작성 없음)
 - **미완료 작업**: 없음
 
+### 2026-12-17 KST · ChatGPT — 탈 라샤 3중첩 정적 검증
+- `MACRO_COOLDOWN_AUDIT_2026-12-17.md`에 구상 번개/눈보라 입력 간격 및 쿨타임 계산, 단축키/GUI 불일치, 시전 성공 확인 부재, config.json 누락을 기록.
+- 검증 기준 2a1418c. 실제 게임 3중첩 가동률은 미측정. 매크로 코드는 변경하지 않음.
+
 ### 2026-12-17 15:12 KST · Antigravity — 매크로 정밀 검증 및 오류 수정
 - **작업 내용**: `_combat_loop` 내 `use_ball_lightning` 중복 분기 제거, GUI 구상 번개 카드 표시값(`10.80초`, `7.00초`, `6.75초`, `67.41초` vs `7.00초 입력 시도`) 통일, 탈 라샤 효과별 시간 기준(8초/6초/12초) 분리 감사, `D:\디아블로 매크로\dist\D4_TalRasha_Macro.exe` 재빌드
 - **변경한 파일**: `macro/main.py`, `AIMemory/MACRO_COOLDOWN_AUDIT_2026-12-17.md`, `AIMemory/MACRO_FIX_REPORT.md`, `AIMemory/MACRO_TEST_REPORT.md`, `AIMemory/AI_HANDOFF_LOG.md`
