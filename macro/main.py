@@ -2,6 +2,7 @@
 
 import ctypes
 import json
+import math
 import os
 import sys
 import threading
@@ -202,7 +203,27 @@ class MacroEngine:
             except Exception:
                 pass
 
+    def _is_game_foreground(self) -> bool:
+        """활성 창이 디아블로4인지 확인해 다른 창 오입력을 방지한다."""
+        if sys.platform != "win32":
+            return True
+        try:
+            import ctypes
+            hwnd = ctypes.windll.user32.GetForegroundWindow()
+            if not hwnd:
+                return False
+            buf = ctypes.create_unicode_buffer(256)
+            ctypes.windll.user32.GetWindowTextW(hwnd, buf, 256)
+            title = buf.value.lower()
+            return ("diablo" in title) or ("디아블로" in title)
+        except Exception:
+            return True
+
     def _sync_force_move(self, enabled: bool) -> None:
+        if enabled and not self._is_game_foreground():
+            if self._force_move_held:
+                self.release_force_move()
+            return
         if enabled and not self._force_move_held:
             try:
                 self.kb.press("=")
@@ -225,7 +246,7 @@ class MacroEngine:
 
     def press_key(self, key, my_session: int) -> bool:
         """try...finally로 안전한 키 릴리즈를 보장하며 단일 키를 입력한다."""
-        if not self.is_session_active(my_session):
+        if not self.is_session_active(my_session) or not self._is_game_foreground():
             return False
         with self.input_lock:
             if not self.is_session_active(my_session):
@@ -242,7 +263,7 @@ class MacroEngine:
 
     def click_mouse(self, button: mouse.Button, my_session: int) -> bool:
         """try...finally로 안전한 버튼 릴리즈를 보장하며 마우스를 클릭한다."""
-        if not self.is_session_active(my_session):
+        if not self.is_session_active(my_session) or not self._is_game_foreground():
             return False
         with self.input_lock:
             if not self.is_session_active(my_session):
@@ -259,7 +280,7 @@ class MacroEngine:
 
     def shift_click_mouse(self, button: mouse.Button, my_session: int) -> bool:
         """Shift를 누른 채 클릭해 이동 중에도 제자리 즉시 시전을 보장한다."""
-        if not self.is_session_active(my_session):
+        if not self.is_session_active(my_session) or not self._is_game_foreground():
             return False
         with self.input_lock:
             if not self.is_session_active(my_session):
@@ -953,7 +974,7 @@ class MacroGUI:
         )
         self._add_editable_row(
             ball_card,
-            "4번 키: 구상 번개 (주력 · 0.25초=초당4회)",
+            "4번 키: 구상 번개 (주력 · 0.25초 간격, 상한 ~3.45회/초)",
             self.var_use_blizzard,
             self.var_int_ball,
         )
@@ -990,7 +1011,7 @@ class MacroGUI:
 
         self._add_fixed_row(
             card,
-            "탈 라샤 3중첩 자동 유지 (1→3→2→4→우→좌)",
+            "탈 라샤 3중첩 자동 유지 (1→3→2→좌→우→4)",
             self.var_use_tal_rasha,
             f"{TAL_RASHA_INTERVAL}초 고정",
         )
@@ -1014,7 +1035,7 @@ class MacroGUI:
         )
         self._add_editable_row(
             card,
-            "좌클릭: 눈보라 (감전 유지 · 커서 이동)",
+            "4번 키: 눈보라 (감전 유지 · 주력)",
             self.var_use_blizzard,
             self.var_int_blizzard,
         )
@@ -1038,7 +1059,7 @@ class MacroGUI:
         )
         self._add_fixed_row(
             card,
-            "4번 키: 히드라 (서리 · 점화 시 시전)",
+            "좌클릭: 히드라 (서리 · 점화 시 시전)",
             self.var_use_hydra,
             f"점화 동시 ({TAL_RASHA_INTERVAL}초)",
         )
@@ -1157,6 +1178,8 @@ class MacroGUI:
     def _on_tab_changed(self, _event=None) -> None:
         if not hasattr(self, "notebook"):
             return
+        if self.engine.running:
+            self.on_stop()
         idx = self.notebook.index(self.notebook.select())
         if idx == 1 and not self.var_use_ball_lightning.get():
             self.var_use_ball_lightning.set(True)
@@ -1242,7 +1265,7 @@ class MacroGUI:
             val = float(text)
         except ValueError:
             return False
-        if val < MIN_INTERVAL:
+        if not math.isfinite(val) or val < MIN_INTERVAL:
             return False
         self.config[key] = round(val, 3)
         return True
@@ -1354,7 +1377,7 @@ class MacroGUI:
                 bg=self.BG_GREEN, highlightbackground=self.ACCENT_GREEN
             )
             self.status_label.configure(
-                text="● 전자동 실행 중 (3중첩 유지중)",
+                text="● 실행 중 (입력 전송 중 · 인게임 버프 별도 확인)",
                 fg=self.ACCENT_GREEN,
                 bg=self.BG_GREEN,
             )
