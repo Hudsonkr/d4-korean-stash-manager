@@ -232,3 +232,9 @@
 ### 2026-12-17 KST · ChatGPT — 폭풍뿔 +5 명품화 반복 가능성 확인
 - 사용자 보고: 구상 번개 명품화 4회 모두 +4. 품질25(+25%)와 최종 명품화(+50%)는 고정 강화량이며 재설정은 대상 속성만 바꾸므로 동일 개체의 동일 속성 재선택으로 +5를 노리는 것은 불필요. 현재 개체 +4 유지 권장, 더 높은 기본/상급 기술 등급 아이템을 별도 비교. 정확한 기술 등급 반올림 및 현재 개체 원본 등급은 미확인, 실제 변경 없음.
 - 확인 출처: https://www.icy-veins.com/d4/guides/masterworking-guide/ ; https://d4guides.gg/en/guides/crafting-items/masterworking-quality-25-masterwork-affix-and-costs (12/15 갱신, 시즌16 검토). 기존 장착 정본 변경 없음.
+
+
+### 2026-12-17 KST · ChatGPT — 신화 제작 및 분해 우선순위
+- 현재 루시온 투구, 탈 라샤 반지 및 케인+1 오만 반지(탈 라샤5/케인2) 구성 기준 할리퀸 관모 우선 목표, 별 없는 하늘의 반지 차순위. 시즌16 3.3.0 할리퀸 모든 기술+6, 재감10%, 생명력2000, 자원18, 방어도1500. 별반 공속15%, 극확12%, 행적12.5%, 핵심+2, 자원 소비로 비용 감소 및 최대50%[x] 피해. 반지 교체 시 케인 세트+1 또는 탈 라샤 반지 효과 손실 확인 필요. 루시온 대비 실제 피해 미측정.
+- 상징적 신화 대장장이 제작은 무작위. 보석공은 부위 지정 무작위: 투구 벼락불3, Jah/Que/Gar 각3, 골드500만; 반지 Tam/Mot/Yax 각3, 벼락불3, 골드500만. 신화 분해 1개당 벼락불1. 아발리온 창은 현재 폭풍뿔과 양립 불가로 분해 후보(다른 빌드 미사용 조건). 티리엘 착용, 수의 및 영벌 보관 우선. 화염흉터/화염폭풍은 실제 등급 및 최신 보유 미확인으로 분해 권하지 않음. 실제 벼락불 수량/룬/분해/제작 미확인, 장착 정본 변경 없음.
+- 확인 출처: https://d4guides.gg/en/database/items/harlequin-crest ; https://d4guides.gg/en/database/items/ring-of-starless-skies ; https://d4guides.gg/en/guides/crafting-items/jeweler-what-do-gems-sockets-and-runes-cost ; https://d4guides.gg/en/guides/crafting-items/blacksmith-all-5-services-locations-and-costs ; https://d4guides.gg/en/build/sorcerer-ball-lightning?v=push .
