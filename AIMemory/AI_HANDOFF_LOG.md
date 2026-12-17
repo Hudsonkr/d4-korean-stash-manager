@@ -270,3 +270,8 @@
 
 ### 2026-12-18 02:35 KST · ChatGPT — 민활의 송장 사슬
 - 목걸이850 탈 라샤+1, 행적9%, 구현+2, 이동 중 방어/기동력 기술 쿨 회복 속도75%. 신화 반지용 탈 라샤4+목걸이1/케인2 대안으로 보관, 기존 사냥의 훈장 케인+1 우선 후보. 장착 정본 변경 없음, 이미지 업로드 미완료.
+
+
+### 2026-12-18 KST — 별 없는 하늘의 반지 제작 경로 정정
+- 시즌16 재검증: 별 없는 하늘의 반지는 상징적인 신화 고유. 보석공의 부위별 신화 제작은 일반 신화 대상이며 상징적인 신화 획득 경로로 권장하지 않음. 이전 Tam/Mot/Yax 반지 제작 및 Jah/Que/Gar 투구 제작을 별반/할리퀸 획득용으로 권한 부분 철회. 대장장이 상징적인 신화 고유 무작위 제작(반짝이는 벼락불3, 룬 불필요), 또는 드롭. 별반 확정 제작 아님. 골드 비용 및 실제 제작 결과 미확인. 기존 장비 변경 없음.
+- 근거: https://senseos.gg/guides/diablo-4/diablo-4-mythic-uniques/ (2026-12-05 시즌16 검증, Iconic 제외 명시), https://diablo4.life/guide/mythic-uniques , https://news.blizzard.com/en-us/article/24295394/celebrate-30-years-of-diablo-in-season-of-hell-s-legacy .
