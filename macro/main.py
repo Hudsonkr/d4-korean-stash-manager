@@ -86,11 +86,19 @@ def load_config(config_path: str) -> dict:
             if key not in raw:
                 continue
             if isinstance(default_val, bool):
-                cfg[key] = bool(raw[key])
+                val_raw = raw[key]
+                if isinstance(val_raw, bool):
+                    cfg[key] = val_raw
+                elif isinstance(val_raw, str):
+                    cfg[key] = val_raw.strip().lower() in ("true", "1", "yes")
+                else:
+                    cfg[key] = bool(val_raw)
             else:
                 try:
+                    if isinstance(raw[key], bool):
+                        continue
                     val = float(raw[key])
-                    if val >= MIN_INTERVAL:
+                    if math.isfinite(val) and val >= MIN_INTERVAL:
                         cfg[key] = val
                 except (TypeError, ValueError):
                     pass
@@ -158,7 +166,15 @@ class MacroEngine:
             return dict(self._config)
 
     def start_macro(self) -> int:
-        """새 세션 토큰을 발급하고 전자동 전투 워커 스레드를 시작한다."""
+        """새 세션 토큰을 발급하고 기존 워커 정리 후 전자동 전투 워커 스레드를 시작한다."""
+        with self.state_lock:
+            if not self._alive:
+                return self.session_id
+            prev_worker = self._worker
+            self.running = False
+            self.session_id += 1
+        if prev_worker is not None and prev_worker.is_alive():
+            prev_worker.join(timeout=0.3)
         with self.state_lock:
             if not self._alive:
                 return self.session_id
@@ -217,7 +233,7 @@ class MacroEngine:
             title = buf.value.lower()
             return ("diablo" in title) or ("디아블로" in title)
         except Exception:
-            return True
+            return False
 
     def _sync_force_move(self, enabled: bool) -> None:
         if enabled and not self._is_game_foreground():
@@ -635,11 +651,12 @@ class MacroEngine:
                 if not self.smart_sleep(0.02, my_session):
                     return
         except Exception:
+            pass
+        finally:
             with self.state_lock:
                 if self.session_id == my_session:
                     self.running = False
-        finally:
-            self.release_force_move()
+                    self.release_force_move()
 
 
 class StatusOverlay:
@@ -795,6 +812,16 @@ class MacroGUI:
             self.var_int_telpo,
         ):
             var.trace_add("write", self._on_interval_changed)
+        self._last_ui_running = False
+        self.root.after(200, self._poll_engine_status)
+
+    def _poll_engine_status(self) -> None:
+        if self._closing:
+            return
+        cur_running = self.engine.is_running()
+        if cur_running != self._last_ui_running:
+            self._update_status_ui(cur_running)
+        self.root.after(200, self._poll_engine_status)
 
     def _build_ui(self) -> None:
         outer = tk.Frame(self.root, bg=self.BG_MAIN, padx=16, pady=14)
@@ -1370,6 +1397,7 @@ class MacroGUI:
         self.mouse_listener.start()
 
     def _update_status_ui(self, running: bool) -> None:
+        self._last_ui_running = running
         if hasattr(self, "overlay"):
             self.overlay.set_running(running)
         if running:

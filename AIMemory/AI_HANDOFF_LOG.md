@@ -68,3 +68,9 @@
 - 기준 b0ba2fe. Antigravity의 ENGINE_SAFETY_CHECK_PASSED/EXE 빌드 성공 보고 확인. GUI 문구, 포커스 검사, 탭 정지, 단축키 라벨, GUI isfinite 반영 확인.
 - 남은 안전 문제: 포커스 검사 예외 시 True 및 제목 부분일치, 정상 return 시 running/UI 상태 잔류 가능, 작업자 재시작 경합, 수동 텔포 전역 훅의 포커스 제한 부재, 설정 파일 로드 유효성 검사. 실제 버프 상태 미확인. TEST_REPORT 미갱신 및 안전 검사 재현 자료 미확인.
 - 상세 MACRO_SAFETY_REVIEW_2026-12-17.md. 코드·EXE 변경 없이 정적 검토만 수행. TEST-14 실게임 수동 검증과 150227.webp 원본 업로드는 별도 미결.
+
+### 2026-12-17 15:25 KST · Antigravity — 안전장치 후속 검토(f5e6a06) 5건 보완 완료
+- **작업 내용**: `_is_game_foreground()` 예외 시 `False` 차단 전환, `load_config` `NaN`/`inf`/`bool`·문자열 검증 강화, `start_macro` 이전 워커 join 및 `finally` 세션 체크로 경합 방지, `_poll_engine_status`(200ms) GUI 상태 동기화 추가, `MACRO_TEST_REPORT.md` 갱신 및 EXE 재빌드
+- **변경한 파일**: `macro/main.py`, `AIMemory/MACRO_TEST_REPORT.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **검증 결과**: `SAFETY_TESTS_PASSED` 통과 / `TEST-14`(실제 게임 내 사용자 수동 검증) 미검증
+- **미완료 작업**: 사용자 인게임 수동 검증(TEST-14)
