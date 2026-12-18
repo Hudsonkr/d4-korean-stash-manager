@@ -362,3 +362,8 @@
 - **작업 내용**: `고통탐식자의 팔목 장갑` 원본 스크린샷(`AIMemory/evidence/paingorger_2026-12-18.jpg`) 저장 및 `ITEM_INVENTORY_LOG.md` 기록. 구상 번개 빌드에는 기존 `폭풍을 가르는 자의 마인 팔목 장갑`(탈 라샤 세트·마나+10·42%[x]) 유지가 압도적으로 유리하며, 올맥스 선조 신화이므로 창고 보관 추천으로 정리
 - **변경한 파일**: `AIMemory/evidence/paingorger_2026-12-18.jpg`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 13:27 KST · Antigravity — 장화(`에수의 가보` vs `구상 번개 +5 전설 장화`) 비교 분석 GitHub 반영
+- **작업 내용**: `에수의 가보` 극확 2배 체감 대비 `구상 번개 +5`·`마나 +9`·위상/방어 손실 비교 분석을 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록 및 GitHub `master` 반영
+- **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 사용자 훈련장 마나/DPS 비교 테스트 결과 회신 대기
