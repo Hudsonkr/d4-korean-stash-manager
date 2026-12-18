@@ -404,3 +404,8 @@
 - **작업 내용**: 사용자 확인으로 `에수의 가보` 마법부여 가능을 반영하고, 삭제 대상 1순위(`번개 저항 +2,128`) 및 목표 옵션 우선순위 기록, GitHub `master` 반영
 - **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: `에수의 가보` 마법부여 가능 옵션 목록 스크린샷 확인(선택)
+
+### 2026-12-18 14:50 KST · Antigravity — `에수의 가보` 마법부여 실제 화면 확인 (`저항 +2,660 번개` → `구상 번개 +[2-3]`)
+- **작업 내용**: `esu_enchant_2026-12-18.jpg` 저장 및 분석 — `이동 속도 +25%`에 걸린 선택을 `저항 +2,660 번개`로 옮겨 삭제하고, 가능한 속성 목록의 `구상 번개 +[2 - 3]`을 1순위로 뽑도록 안내 및 GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/esu_enchant_2026-12-18.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 마법부여 완료 후 결과 확인
