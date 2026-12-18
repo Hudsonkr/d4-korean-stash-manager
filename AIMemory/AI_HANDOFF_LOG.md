@@ -384,3 +384,8 @@
 - **작업 내용**: `stormhorn_vs_coil_2026-12-18.jpg` 저장, `폭풍뿔의 공격` 최신 스펙(`구상 번개 +5`, `극확 10.6%`, `극피 x26%`, `공속 11.0%+9.1%`, `고유 98%[x]`) 반영 및 `지속되는 구렁이 돌` 분해(힘의 전서 업그레이드) 추천 기록, GitHub `master` 반영
 - **변경한 파일**: `AIMemory/evidence/stormhorn_vs_coil_2026-12-18.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 14:21 KST · Antigravity — 목걸이 변성으로 인한 재각인 불가 정정 기록
+- **작업 내용**: `지속되는 애통의 목띠`가 변성 상태여서 위상 재각인이 불가능함을 사용자 확인으로 정정 (`지속되는 구렁이 돌`은 힘의 전서 업그레이드용 분해만 진행). GitHub `master` 반영
+- **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
