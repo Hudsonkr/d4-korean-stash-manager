@@ -449,3 +449,8 @@
 - **작업 내용**: `amulet_winterglass_vs_mourning_2026-12-18.jpg` 저장, `조각난 겨울유리`(구현당 `2.3%[x]`, 초당 마나 1)는 기존 `지속되는 애통의 목띠`(`52.5%[x]`, 극피 `x70%`, 자원 소모 감소 `11.6%`) 대비 구상 번개 딜·마나 효율이 크게 떨어지므로 **기존 목걸이 유지** 확정, GitHub `master` 반영
 - **변경한 파일**: `AIMemory/evidence/amulet_winterglass_vs_mourning_2026-12-18.jpg`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 17:52 KST · Antigravity — 목걸이 비교(`꿰뚫는 집중 지배의 사슬 ★` vs `지속되는 애통의 목띠`) 기록
+- **작업 내용**: `amulet_chain_vs_mourning_2026-12-18.jpg` 저장, 일반 선조 목걸이(`지능 ★+225`, `극확 +7.8%`)는 호라드림 옵션 및 패시브 등급이 없어 기존 `지속되는 애통의 목띠` 유지 및 신규 분해 추천 기록, GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/amulet_chain_vs_mourning_2026-12-18.jpg`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
