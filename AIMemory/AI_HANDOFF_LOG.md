@@ -469,3 +469,8 @@
 - **작업 내용**: `ring_omen_war_2026-12-18.jpg` 저장, 공속 12.4%·재감 9.0%에도 불구하고 `케인 +1` 부재(`케인 2/5` 세트 붕괴)로 인해 기존 `오만의 마법에 걸린 반지` 유지 판정 기록, GitHub `master` 반영
 - **변경한 파일**: `AIMemory/evidence/ring_omen_war_2026-12-18.jpg`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 21:08 KST · Antigravity — `루시온의 왕관` 대체 투구 추천(`영벌의 후예` / `할리퀸 관모`) 기록
+- **작업 내용**: `루시온의 왕관` 대체 투구 순위(1순위 신화 `영벌의 후예`, 2순위 신화 `할리퀸 관모`, 비신화 구간 대체 불가) 및 교체 시 재감 14% 손실에 따른 매크로 쿨다운 재확인 안내 기록, GitHub `master` 반영
+- **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
