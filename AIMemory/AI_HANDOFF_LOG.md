@@ -474,3 +474,8 @@
 - **작업 내용**: `루시온의 왕관` 대체 투구 순위(1순위 신화 `영벌의 후예`, 2순위 신화 `할리퀸 관모`, 비신화 구간 대체 불가) 및 교체 시 재감 14% 손실에 따른 매크로 쿨다운 재확인 안내 기록, GitHub `master` 반영
 - **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 21:11 KST · Antigravity — 실제 `영벌의 후예` 툴팁(`15%[x]`) 확인 및 `루시온의 왕관` 유지 확정
+- **작업 내용**: `helm_heir_of_perdition_2026-12-18.jpg` 저장, 고유 효과 변경 불가 안내 및 현재 시즌 실제 수치(`15%[x]`, `히드라 +3`) 확인 결과 `루시온의 왕관` 유지가 압도적임을 `BALL_LIGHTNING_BUILD_PROFILE.md`·`ITEM_INVENTORY_LOG.md`에 기록, GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/helm_heir_of_perdition_2026-12-18.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
