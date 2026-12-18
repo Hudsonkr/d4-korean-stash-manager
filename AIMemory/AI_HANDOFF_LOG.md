@@ -546,3 +546,8 @@
 - **작업 내용**: `해일 적대적인 인장` 풀세팅 시 기존 목걸이(`모든 피해 x25%`, `극피 x70%`, `처치 마나 +3`) 대비 확실히 이기려면 마법부여(`패시브`/`재감`)가 먼저 붙어야 함을 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록, GitHub `master` 반영
 - **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 사용자 마법부여 선별 테스트 여부 결정
+
+### 2026-12-18 23:32 KST · Antigravity — 목걸이 유효 패시브 등급(`유리 대포`·`영구 결빙`·`원소 지배`) 안내 및 GitHub 반영
+- **작업 내용**: 구상 번개 목걸이 마법부여 유효 패시브 우선순위(`유리 대포` > `영구 결빙` > `원소 지배` > `재감/내면의 불꽃`)를 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록 및 GitHub `master` 반영
+- **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
