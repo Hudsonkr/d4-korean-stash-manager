@@ -399,3 +399,8 @@
 - **작업 내용**: 고유 아이템(`에수의 가보`) 마법부여 불가 및 장화 슬롯 `극대화 확률` 미등장 안내, 전설 장화 마법부여 우선순위(`구상 번개` → `이동 속도` → `지능/생명력`)를 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록 및 GitHub `master` 반영
 - **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 14:49 KST · Antigravity — `에수의 가보` 마법부여 가능 정정 및 교체 옵션(`번개 저항` 삭제) 안내
+- **작업 내용**: 사용자 확인으로 `에수의 가보` 마법부여 가능을 반영하고, 삭제 대상 1순위(`번개 저항 +2,128`) 및 목표 옵션 우선순위 기록, GitHub `master` 반영
+- **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: `에수의 가보` 마법부여 가능 옵션 목록 스크린샷 확인(선택)
