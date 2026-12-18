@@ -434,3 +434,8 @@
 - **작업 내용**: `weapon_mace_vs_dagger_2026-12-18.jpg` 저장, 900 선조 철퇴(`모든 피해 계수 x15%`) 유지 확정 및 850 비선조 단검 분해 추천 기록, GitHub `master` 반영
 - **변경한 파일**: `AIMemory/evidence/weapon_mace_vs_dagger_2026-12-18.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 17:43 KST · Antigravity — 투구 비교(`루시온의 왕관` 유지 vs `별똥별의 관`) 기록
+- **작업 내용**: `helm_starfall_vs_lucion_2026-12-18.jpg` 저장, 구상 번개 빌드에는 `루시온의 왕관` 유지가 압도적임을 `BALL_LIGHTNING_BUILD_PROFILE.md`·`ITEM_INVENTORY_LOG.md`에 기록 및 GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/helm_starfall_vs_lucion_2026-12-18.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
