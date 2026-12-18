@@ -444,3 +444,8 @@
 - **작업 내용**: 10부위 전체 비교 결과 가장 효율이 떨어지는 부위로 1순위 `오만의 마법에 걸린 반지`(별반 교체 대상), 2순위 `지속되는 애통의 목띠`(패시브 등급 부재)를 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록 및 GitHub `master` 반영
 - **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 17:49 KST · Antigravity — 목걸이 비교(`조각난 겨울유리` vs `지속되는 애통의 목띠`) 화면 저장 및 최종 판정
+- **작업 내용**: `amulet_winterglass_vs_mourning_2026-12-18.jpg` 저장, `조각난 겨울유리`(구현당 `2.3%[x]`, 초당 마나 1)는 기존 `지속되는 애통의 목띠`(`52.5%[x]`, 극피 `x70%`, 자원 소모 감소 `11.6%`) 대비 구상 번개 딜·마나 효율이 크게 떨어지므로 **기존 목걸이 유지** 확정, GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/amulet_winterglass_vs_mourning_2026-12-18.jpg`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
