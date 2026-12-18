@@ -409,3 +409,8 @@
 - **작업 내용**: `esu_enchant_2026-12-18.jpg` 저장 및 분석 — `이동 속도 +25%`에 걸린 선택을 `저항 +2,660 번개`로 옮겨 삭제하고, 가능한 속성 목록의 `구상 번개 +[2 - 3]`을 1순위로 뽑도록 안내 및 GitHub `master` 반영
 - **변경한 파일**: `AIMemory/evidence/esu_enchant_2026-12-18.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 마법부여 완료 후 결과 확인
+
+### 2026-12-18 14:51 KST · Antigravity — `에수의 가보` 마법부여→명품화 순서 확인 및 GitHub 반영
+- **작업 내용**: 마법부여(`구상 번개 +3`)를 먼저 완료한 뒤 명품화(`이동 속도` 1순위, `구상 번개` 차선)를 진행하도록 안내 및 GitHub `master` 반영
+- **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
