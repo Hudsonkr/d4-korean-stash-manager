@@ -459,3 +459,8 @@
 - **작업 내용**: `ring_azurite_2026-12-18.jpg` 저장, `오만 반지` 교체 시 케인 2/5 붕괴 및 재감 7.1%·강인함 10.3% 손실이 크며 옵션 롤도 하급(`모든 피해 x6%`, `감전 +1`)이므로 미장착 판정 기록, GitHub `master` 반영
 - **변경한 파일**: `AIMemory/evidence/ring_azurite_2026-12-18.jpg`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 17:58 KST · Antigravity — 신규 반지(`별빛 세계매듭`)·목걸이(`꿰뚫는 정전기`) 2종 분해 판정
+- **작업 내용**: `ring_starlight_2026-12-18.jpg`·`amulet_piercing_static_2026-12-18.jpg` 저장, 두 아이템 모두 장착 불가 판정 및 대장간 분해(`꿰뚫는 정전기 9.0%` 전서 업그레이드 포함) 기록, GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/ring_starlight_2026-12-18.jpg`, `AIMemory/evidence/amulet_piercing_static_2026-12-18.jpg`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
