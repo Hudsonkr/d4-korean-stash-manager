@@ -419,3 +419,8 @@
 - **작업 내용**: 이동 속도 상한(+100%/총 200%) 및 에수 극확 효율(이속 +10%당 극확 +4.0%p) 기준 명품화 졸업 기준 안내, GitHub `master` 반영
 - **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 14:58 KST · Antigravity — `에수의 가보` 장착 확인 (`구상 번개 +4`, `이속 +44%`, 극확 보너스 `35.9%`)
+- **작업 내용**: `esu_equipped_2026-12-18.jpg` 저장 및 `BALL_LIGHTNING_BUILD_PROFILE.md` 최신 장착 반영. 담금질 `이동 속도 +44%`가 이미 종결이므로 변경 금지 안내 및 GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/esu_equipped_2026-12-18.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: `에수의 가보` 착용 상태 사냥 시 마나 유지력 실전 확인
