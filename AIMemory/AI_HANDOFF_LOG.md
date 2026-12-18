@@ -389,3 +389,8 @@
 - **작업 내용**: `지속되는 애통의 목띠`가 변성 상태여서 위상 재각인이 불가능함을 사용자 확인으로 정정 (`지속되는 구렁이 돌`은 힘의 전서 업그레이드용 분해만 진행). GitHub `master` 반영
 - **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 14:43 KST · Antigravity — `에수의 가보` 명품화 우선순위 안내 및 GitHub 반영
+- **작업 내용**: `에수의 가보` 명품화 1순위 `이동 속도`(고유 극확 연동), 2순위 `지능` 안내를 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록 및 GitHub `master` 반영
+- **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
