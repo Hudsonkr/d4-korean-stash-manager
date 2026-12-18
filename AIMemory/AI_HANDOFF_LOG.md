@@ -424,3 +424,8 @@
 - **작업 내용**: `esu_equipped_2026-12-18.jpg` 저장 및 `BALL_LIGHTNING_BUILD_PROFILE.md` 최신 장착 반영. 담금질 `이동 속도 +44%`가 이미 종결이므로 변경 금지 안내 및 GitHub `master` 반영
 - **변경한 파일**: `AIMemory/evidence/esu_equipped_2026-12-18.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: `에수의 가보` 착용 상태 사냥 시 마나 유지력 실전 확인
+
+### 2026-12-18 15:41 KST · Antigravity — 마법부여 슬롯(`구상 번개 / 히드라`) 확인 및 마나 수급 근거 분석
+- **작업 내용**: `enchant_slots_2026-12-18.jpg` 저장 및 분석 — 현재 마법부여는 `구상 번개 / 히드라`임을 확인하고, `눈보라` 마법부여 변경은 현재 세팅에서 마나 수급 근거가 약함을 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록 및 GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/enchant_slots_2026-12-18.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
