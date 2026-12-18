@@ -541,3 +541,8 @@
 - **작업 내용**: 스크린샷 2장(`evidence/`) 저장, `해일 적대적인 인장`(900 선조, 핵심+2, 탈 라샤+1) 창고 보관 후보 및 `구현 전문가`(850 비선조) 분해 추천을 `ITEM_INVENTORY_LOG.md`에 기록, GitHub `master` 반영
 - **변경한 파일**: `AIMemory/evidence/amulet_tidal_tal_2026-12-18.jpg`, `AIMemory/evidence/amulet_conj_850_2026-12-18.jpg`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 23:30 KST · Antigravity — `해일 적대적인 인장` 풀세팅 투자 조건(마법부여 선별 후 강화) 안내
+- **작업 내용**: `해일 적대적인 인장` 풀세팅 시 기존 목걸이(`모든 피해 x25%`, `극피 x70%`, `처치 마나 +3`) 대비 확실히 이기려면 마법부여(`패시브`/`재감`)가 먼저 붙어야 함을 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록, GitHub `master` 반영
+- **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 사용자 마법부여 선별 테스트 여부 결정
