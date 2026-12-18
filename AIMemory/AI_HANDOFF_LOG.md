@@ -414,3 +414,8 @@
 - **작업 내용**: 마법부여(`구상 번개 +3`)를 먼저 완료한 뒤 명품화(`이동 속도` 1순위, `구상 번개` 차선)를 진행하도록 안내 및 GitHub `master` 반영
 - **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 14:55 KST · Antigravity — `에수의 가보` 이동 속도 44% 기준 명품화 목표 안내 및 GitHub 반영
+- **작업 내용**: 이동 속도 상한(+100%/총 200%) 및 에수 극확 효율(이속 +10%당 극확 +4.0%p) 기준 명품화 졸업 기준 안내, GitHub `master` 반영
+- **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
