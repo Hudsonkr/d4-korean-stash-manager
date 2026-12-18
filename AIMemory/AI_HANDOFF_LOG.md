@@ -394,3 +394,8 @@
 - **작업 내용**: `에수의 가보` 명품화 1순위 `이동 속도`(고유 극확 연동), 2순위 `지능` 안내를 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록 및 GitHub `master` 반영
 - **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 14:46 KST · Antigravity — 장화 마법부여 가능 여부 및 `극대화 확률` 정정 기록
+- **작업 내용**: 고유 아이템(`에수의 가보`) 마법부여 불가 및 장화 슬롯 `극대화 확률` 미등장 안내, 전설 장화 마법부여 우선순위(`구상 번개` → `이동 속도` → `지능/생명력`)를 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록 및 GitHub `master` 반영
+- **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
