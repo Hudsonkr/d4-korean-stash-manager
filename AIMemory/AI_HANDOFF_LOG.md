@@ -479,3 +479,8 @@
 - **작업 내용**: `helm_heir_of_perdition_2026-12-18.jpg` 저장, 고유 효과 변경 불가 안내 및 현재 시즌 실제 수치(`15%[x]`, `히드라 +3`) 확인 결과 `루시온의 왕관` 유지가 압도적임을 `BALL_LIGHTNING_BUILD_PROFILE.md`·`ITEM_INVENTORY_LOG.md`에 기록, GitHub `master` 반영
 - **변경한 파일**: `AIMemory/evidence/helm_heir_of_perdition_2026-12-18.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 21:36 KST · Antigravity — `맹렬한 전류 파멸 장식 투구 ★★` 분해 판정 및 기록
+- **작업 내용**: `helm_raging_current_2026-12-18.jpg` 저장, `루시온의 왕관` 유지 확정 및 힘의 전서(`1.6초`) 업그레이드용 대장간 분해 추천 기록, GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/helm_raging_current_2026-12-18.jpg`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
