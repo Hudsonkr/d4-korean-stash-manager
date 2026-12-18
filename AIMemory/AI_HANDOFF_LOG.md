@@ -561,3 +561,8 @@
 - **작업 내용**: `amulet_tidal_allskills2_2026-12-18.jpg` 저장, `모든 기술 +2` 획득 확인 및 이후 풀세팅 순서(담금질 `자원 소모 감소` → 홈/보석 → `지속되는 위상` → 품질 25/명품화) 기록, GitHub `master` 반영
 - **변경한 파일**: `AIMemory/evidence/amulet_tidal_allskills2_2026-12-18.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 풀세팅 완료 후 실전 비교
+
+### 2026-12-18 23:55 KST · Antigravity — 종결 목걸이(`지속되는 적대적인 인장`, 핵심+3·모든기술+4·자감12.4%·55.5%[x]) 장착 기록
+- **작업 내용**: `amulet_enduring_hostile_q25_2026-12-18.jpg` 저장, `지속되는 적대적인 인장` 품질 25·마법부여·담금질·각인·보석 완성 및 장착 확인을 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록, GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/amulet_enduring_hostile_q25_2026-12-18.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 변성 완료 결과 및 `모든 기술 +4` 적용 후 4개 스킬 쿨타임 툴팁 확인
