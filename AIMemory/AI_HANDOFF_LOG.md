@@ -551,3 +551,8 @@
 - **작업 내용**: 구상 번개 목걸이 마법부여 유효 패시브 우선순위(`유리 대포` > `영구 결빙` > `원소 지배` > `재감/내면의 불꽃`)를 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록 및 GitHub `master` 반영
 - **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 23:37 KST · Antigravity — 시즌 16 실제 목걸이 마법부여 풀(`모든 기술 +[1-2]`) 확인 및 1순위 확정
+- **작업 내용**: `amulet_enchant_pool1/2_2026-12-18.jpg` 저장, 시즌 16 목걸이 마법부여 풀에 개별 패시브 대신 `모든 기술 +[1 - 2]`가 있음을 확인하고 1순위로 확정 기록, GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/amulet_enchant_pool1_2026-12-18.jpg`, `AIMemory/evidence/amulet_enchant_pool2_2026-12-18.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: `해일 적대적인 인장` 마법부여 결과 확인
