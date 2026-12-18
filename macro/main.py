@@ -127,9 +127,9 @@ def save_config(config_path: str, cfg: dict) -> None:
 KST_TZ = datetime.timezone(datetime.timedelta(hours=9))
 
 SKILL_META_BALL = {
-    "1": ("순간이동", "방화", 6750),
-    "2": ("얼음 갑옷", "서리", 10800),
-    "3": ("화염 보호막", "감전", 10800),
+    "1": ("순간이동", "방화", 6050),
+    "2": ("얼음 갑옷", "서리", 9650),
+    "3": ("화염 보호막", "감전", 9650),
     "4": ("구상 번개", "감전", None),
     "Button.left": ("히드라", "서리", 7000),
     "Button.right": ("불안정한 전류", "감전", 7000),
@@ -882,15 +882,15 @@ class MacroEngine:
                     return
                 last_ball = time.monotonic()
 
-            if cfg["use_teleport"] and (now - last_teleport >= 6.75):
+            if cfg["use_teleport"] and (now - last_teleport >= 6.05):
                 if not self.press_key("1", my_session):
                     return
                 last_teleport = time.monotonic()
-            if cfg.get("use_ball_flame", True) and (now - last_flame >= 10.8):
+            if cfg.get("use_ball_flame", True) and (now - last_flame >= 9.65):
                 if not self.press_key("3", my_session):
                     return
                 last_flame = time.monotonic()
-            if cfg["use_ice_armor"] and (now - last_ice >= 10.8):
+            if cfg["use_ice_armor"] and (now - last_ice >= 9.65):
                 if not self.press_key("2", my_session):
                     return
                 last_ice = time.monotonic()
@@ -1408,21 +1408,21 @@ class MacroGUI:
         )
         self._add_fixed_row(
             ball_card,
-            "1번 키: 순간이동 (방화 · 6.75초 · 해제 시 수동)",
+            "1번 키: 순간이동 (방화 · 6.05초 · 해제 시 수동)",
             self.var_use_teleport,
-            "6.75초 간격 (쿨 6.74초)",
+            "6.05초 간격 (쿨 6.03초)",
         )
         self._add_fixed_row(
             ball_card,
-            "2번 키: 얼음 갑옷 (서리 · 10.80초)",
+            "2번 키: 얼음 갑옷 (서리 · 9.65초)",
             self.var_use_ice_armor,
-            "10.80초 간격 (쿨 10.79초)",
+            "9.65초 간격 (쿨 9.64초)",
         )
         self._add_fixed_row(
             ball_card,
-            "3번 키: 화염 보호막 (감전 · 10.80초)",
+            "3번 키: 화염 보호막 (감전 · 9.65초)",
             self.var_use_ball_flame,
-            "10.80초 간격 (쿨 10.79초)",
+            "9.65초 간격 (쿨 9.64초)",
         )
         self._add_editable_row(
             ball_card,
@@ -1438,7 +1438,7 @@ class MacroGUI:
         )
         self._add_fixed_row(
             ball_card,
-            "우클릭: 불안정한 전류 (감전 · 쿨 67.41초)",
+            "우클릭: 불안정한 전류 (감전 · 쿨 60.25초)",
             self.var_use_unstable,
             "7.00초 입력 시도",
         )

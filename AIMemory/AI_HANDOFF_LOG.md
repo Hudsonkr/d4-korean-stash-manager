@@ -515,3 +515,8 @@
 - **작업 내용**: `pants_iceheart_sanctified_2026-12-18.jpg` 저장, 변성으로 `재사용 대기시간 감소 10.0%`가 붙었음을 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록 및 GitHub `master` 반영
 - **변경한 파일**: `AIMemory/evidence/pants_iceheart_sanctified_2026-12-18.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 바지 교체 후 순간이동·얼음 갑옷·화염 보호막·불안정한 전류 인게임 툴팁 쿨타임 확인(매크로 간격 최적화용)
+
+### 2026-12-18 22:30 KST · Antigravity — 최신 쿨타임(`6.03` / `9.64` / `60.25`) 매크로 반영 및 EXE 재빌드
+- **작업 내용**: `얼음심장 브레이스`(재감 10.0%) 착용 후 변경된 쿨타임 반영 — `macro/main.py` 구상 번개 간격 `6.05s`(순간이동)·`9.65s`(얼음갑옷/화염보호막) 및 GUI/로거 메타 업데이트, 테스트 실행 및 EXE 재빌드
+- **변경한 파일**: `macro/main.py`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
