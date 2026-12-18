@@ -379,3 +379,8 @@
 - **작업 내용**: `탈 라샤의 오색찬란한 고리` 유지 중요성 및 `결투사의 위상`(한손 무기 공격력 최대 +45~65%) 비교 분석을 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록 및 GitHub `master` 자동 반영
 - **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-18 14:18 KST · Antigravity — 중심점(`폭풍뿔의 공격`) 최신 스펙 확정 및 `지속되는 구렁이 돌` 비교 기록
+- **작업 내용**: `stormhorn_vs_coil_2026-12-18.jpg` 저장, `폭풍뿔의 공격` 최신 스펙(`구상 번개 +5`, `극확 10.6%`, `극피 x26%`, `공속 11.0%+9.1%`, `고유 98%[x]`) 반영 및 `지속되는 구렁이 돌` 분해(힘의 전서 업그레이드) 추천 기록, GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/stormhorn_vs_coil_2026-12-18.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
