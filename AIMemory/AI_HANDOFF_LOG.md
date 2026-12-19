@@ -656,3 +656,8 @@
 - **작업 내용**: `D:\디아블로 매크로\main.py`의 `_on_option_changed`에서 모드 전환 시 `var_use_evade`를 강제로 `False`/`True`로 덮어쓰는 코드를 제거해 사용자가 설정한 `피하기(Space)` 상태가 항상 유지되도록 수정. `dist/config.json` `"use_evade": true` 복구, `test_macro.py` 4개 테스트 통과 및 `D4_TalRasha_Macro.exe` 재빌드
 - **변경한 파일**: `D:\디아블로 매크로\main.py`, `D:\디아블로 매크로\dist\config.json`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-19 12:09 KST · Antigravity — 신화 장갑 `고통탐식자의 팔목 장갑` 평가 (기본 기술 전용 · 보관/분해 선택)
+- **작업 내용**: `gloves_paingorgers_mythic_2026-12-19.jpg` 저장 및 기본 기술 전용 신화 장갑(`폭풍을 가르는 자` 유지) 판정을 `ITEM_INVENTORY_LOG.md`에 기록 후 GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/gloves_paingorgers_mythic_2026-12-19.jpg`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
