@@ -31,6 +31,8 @@ DEFAULT_CONFIG = {
     "use_walk_mode": False,
     "use_ball_lightning": False,
     "use_ball_flame": True,
+    "use_enchant_ball_hydra": True,
+    "use_enchant_ball_teleport": False,
     "use_force_move": True,
     "use_blizzard": True,
     "use_teleport": True,
@@ -1181,6 +1183,12 @@ class MacroGUI:
         self.var_use_walk_mode = tk.BooleanVar(value=self.config["use_walk_mode"])
         self.var_use_ball_lightning = tk.BooleanVar(value=self.config["use_ball_lightning"])
         self.var_use_ball_flame = tk.BooleanVar(value=self.config["use_ball_flame"])
+        self.var_use_enchant_ball_hydra = tk.BooleanVar(
+            value=self.config["use_enchant_ball_hydra"]
+        )
+        self.var_use_enchant_ball_teleport = tk.BooleanVar(
+            value=self.config["use_enchant_ball_teleport"]
+        )
         self.var_use_force_move = tk.BooleanVar(value=self.config["use_force_move"])
         self.var_use_blizzard = tk.BooleanVar(value=self.config["use_blizzard"])
         self.var_use_teleport = tk.BooleanVar(value=self.config["use_teleport"])
@@ -1205,6 +1213,8 @@ class MacroGUI:
             self.var_use_walk_mode,
             self.var_use_ball_lightning,
             self.var_use_ball_flame,
+            self.var_use_enchant_ball_hydra,
+            self.var_use_enchant_ball_teleport,
             self.var_use_force_move,
             self.var_use_blizzard,
             self.var_use_teleport,
@@ -1442,6 +1452,18 @@ class MacroGUI:
             self.var_use_unstable,
             "7.00초 입력 시도",
         )
+        self._add_fixed_row(
+            ball_card,
+            "마법부여: 구상/히드라 (피하기 자동 ON)",
+            self.var_use_enchant_ball_hydra,
+            "고단 · 자동 돌파",
+        )
+        self._add_fixed_row(
+            ball_card,
+            "마법부여: 구상/순간이동 (피하기 자동 OFF)",
+            self.var_use_enchant_ball_teleport,
+            "텔포 · 수동 Space",
+        )
         self._add_editable_row(
             ball_card,
             "Space: 피하기 (해제 시 수동)",
@@ -1664,16 +1686,22 @@ class MacroGUI:
         prev_manual = bool(self.config.get("use_manual_telpo", False))
         prev_walk = bool(self.config.get("use_walk_mode", False))
         prev_ball = bool(self.config.get("use_ball_lightning", False))
+        prev_enchant_hydra = bool(self.config.get("use_enchant_ball_hydra", True))
+        prev_enchant_telpo = bool(self.config.get("use_enchant_ball_teleport", False))
         new_rush = self.var_use_telpo_rush.get()
         new_manual = self.var_use_manual_telpo.get()
         new_walk = self.var_use_walk_mode.get()
         new_ball = self.var_use_ball_lightning.get()
+        new_enchant_hydra = self.var_use_enchant_ball_hydra.get()
+        new_enchant_telpo = self.var_use_enchant_ball_teleport.get()
 
         if (
             new_rush != prev_rush
             or new_manual != prev_manual
             or new_walk != prev_walk
             or new_ball != prev_ball
+            or new_enchant_hydra != prev_enchant_hydra
+            or new_enchant_telpo != prev_enchant_telpo
         ):
             self._syncing_mode = True
             try:
@@ -1703,6 +1731,15 @@ class MacroGUI:
                     self.var_use_teleport.set(True)
                 elif not new_rush and not new_manual and not new_walk and not new_ball:
                     self.var_use_teleport.set(True)
+
+                if new_enchant_hydra != prev_enchant_hydra:
+                    new_enchant_telpo = not new_enchant_hydra
+                    self.var_use_enchant_ball_teleport.set(new_enchant_telpo)
+                    self.var_use_evade.set(new_enchant_hydra)
+                elif new_enchant_telpo != prev_enchant_telpo:
+                    new_enchant_hydra = not new_enchant_telpo
+                    self.var_use_enchant_ball_hydra.set(new_enchant_hydra)
+                    self.var_use_evade.set(not new_enchant_telpo)
             finally:
                 self._syncing_mode = False
 
@@ -1712,6 +1749,8 @@ class MacroGUI:
         self.config["use_walk_mode"] = new_walk
         self.config["use_ball_lightning"] = new_ball
         self.config["use_ball_flame"] = self.var_use_ball_flame.get()
+        self.config["use_enchant_ball_hydra"] = new_enchant_hydra
+        self.config["use_enchant_ball_teleport"] = new_enchant_telpo
         self.config["use_force_move"] = self.var_use_force_move.get()
         self.config["use_blizzard"] = self.var_use_blizzard.get()
         self.config["use_teleport"] = self.var_use_teleport.get()
