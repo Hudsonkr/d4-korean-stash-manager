@@ -651,3 +651,8 @@
 - **작업 내용**: `D:\디아블로 매크로\main.py`는 단일 프로그램에서 `구상 번개`·`정전기 눈보라` 모드를 모두 지원하며 `interval_evade(0.8)`을 공용으로 사용함. `config.json`의 `interval_blizzard`도 `dist/config.json`과 동일하게 `0.7`초로 동기화 완료
 - **변경한 파일**: `D:\디아블로 매크로\config.json`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-19 12:02 KST · Antigravity — 매크로 모드 전환 시 `피하기(Space)` 체크 유지 수정 및 EXE 재빌드
+- **작업 내용**: `D:\디아블로 매크로\main.py`의 `_on_option_changed`에서 모드 전환 시 `var_use_evade`를 강제로 `False`/`True`로 덮어쓰는 코드를 제거해 사용자가 설정한 `피하기(Space)` 상태가 항상 유지되도록 수정. `dist/config.json` `"use_evade": true` 복구, `test_macro.py` 4개 테스트 통과 및 `D4_TalRasha_Macro.exe` 재빌드
+- **변경한 파일**: `D:\디아블로 매크로\main.py`, `D:\디아블로 매크로\dist\config.json`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
