@@ -726,3 +726,8 @@
 - **작업 내용**: `D:\디아블로 매크로\main.py` 구상 번개 탭에 `마법부여: 구상/히드라 (피하기 자동 ON)`와 `마법부여: 구상/순간이동 (피하기 자동 OFF)` 상호 배타 체크박스를 추가해 선택 시 `Space: 피하기` 체크가 자동 연동되도록 구현. `test_macro.py` 5개 테스트 통과, `D4_TalRasha_Macro.exe` 재빌드 및 `macro/main.py` GitHub `master` 동기화
 - **변경한 파일**: `D:\디아블로 매크로\main.py`, `D:\디아블로 매크로\test_macro.py`, `macro/main.py`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-19 16:53 KST · Antigravity — 눈보라 정전기용 900 중심점 5종 비교 (`가속하는 바이라` 선택)
+- **작업 내용**: `focus_accelerating_vajra_900_2026-12-19.jpg` 저장, 5종 중 4번 `가속하는 바이라`(`1,894 DPS`·재감 7.0%·감전 +9%[x]) 채택 및 나머지 4종 분해 판정을 `ITEM_INVENTORY_LOG.md`에 기록 후 GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/focus_accelerating_vajra_900_2026-12-19.jpg`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 4번 `가속하는 바이라` 세팅 결과 확인
