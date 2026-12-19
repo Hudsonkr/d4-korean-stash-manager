@@ -646,3 +646,8 @@
 ### 2026-12-19 11:56 KST · Antigravity — 매크로 몹 막힘 완화 간격 조정 (`interval_evade 0.8`, `interval_ball 0.45`)
 - **작업 내용**: `D:\디아블로 매크로\dist\config.json` 및 `D:\디아블로 매크로\config.json`의 `interval_evade`를 `1.6`→`0.8`초, `interval_ball`을 `0.25`→`0.45`초로 변경
 - **미완료 작업**: 사용자 매크로 재실행 후 실전 체감 확인
+
+### 2026-12-19 11:57 KST · Antigravity — 정전기 눈보라 모드 포함 매크로 간격 동기화 확인 (`interval_evade 0.8`, `interval_blizzard 0.7`)
+- **작업 내용**: `D:\디아블로 매크로\main.py`는 단일 프로그램에서 `구상 번개`·`정전기 눈보라` 모드를 모두 지원하며 `interval_evade(0.8)`을 공용으로 사용함. `config.json`의 `interval_blizzard`도 `dist/config.json`과 동일하게 `0.7`초로 동기화 완료
+- **변경한 파일**: `D:\디아블로 매크로\config.json`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
