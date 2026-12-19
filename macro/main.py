@@ -1683,31 +1683,26 @@ class MacroGUI:
                     self.var_use_ball_lightning.set(False)
                     new_manual = new_walk = new_ball = False
                     self.var_use_teleport.set(False)
-                    self.var_use_evade.set(False)
                 elif new_manual and new_manual != prev_manual:
                     self.var_use_telpo_rush.set(False)
                     self.var_use_walk_mode.set(False)
                     self.var_use_ball_lightning.set(False)
                     new_rush = new_walk = new_ball = False
                     self.var_use_teleport.set(False)
-                    self.var_use_evade.set(False)
                 elif new_walk and new_walk != prev_walk:
                     self.var_use_telpo_rush.set(False)
                     self.var_use_manual_telpo.set(False)
                     self.var_use_ball_lightning.set(False)
                     new_rush = new_manual = new_ball = False
                     self.var_use_teleport.set(False)
-                    self.var_use_evade.set(False)
                 elif new_ball and new_ball != prev_ball:
                     self.var_use_telpo_rush.set(False)
                     self.var_use_manual_telpo.set(False)
                     self.var_use_walk_mode.set(False)
                     new_rush = new_manual = new_walk = False
                     self.var_use_teleport.set(True)
-                    self.var_use_evade.set(False)
                 elif not new_rush and not new_manual and not new_walk and not new_ball:
                     self.var_use_teleport.set(True)
-                    self.var_use_evade.set(True)
             finally:
                 self._syncing_mode = False
 
