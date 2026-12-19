@@ -642,3 +642,7 @@
 - **작업 내용**: `gloves_conjurer_900_codex_2026-12-19.jpg` 저장 및 대장간 분해(힘의 전서 `52%[x]` 업그레이드) 판정을 `ITEM_INVENTORY_LOG.md`에 기록 후 GitHub `master` 반영
 - **변경한 파일**: `AIMemory/evidence/gloves_conjurer_900_codex_2026-12-19.jpg`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-19 11:56 KST · Antigravity — 매크로 몹 막힘 완화 간격 조정 (`interval_evade 0.8`, `interval_ball 0.45`)
+- **작업 내용**: `D:\디아블로 매크로\dist\config.json` 및 `D:\디아블로 매크로\config.json`의 `interval_evade`를 `1.6`→`0.8`초, `interval_ball`을 `0.25`→`0.45`초로 변경
+- **미완료 작업**: 사용자 매크로 재실행 후 실전 체감 확인
