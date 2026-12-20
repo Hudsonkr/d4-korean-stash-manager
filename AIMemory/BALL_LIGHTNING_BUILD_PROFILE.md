@@ -560,9 +560,23 @@
 - **원본 스킬 코드 (`infinitybuilds.gg`)**: `ball-lightning-mekunas-ballkuna-sorcerer-tqojtUdf0y` (variant: `v-mvnog9bz-8lcx4`, 활성 36개 노드)
 - **코드 원문**:
   `IB1.skills.AXicNY_dkqIwEIXfJddiBUGc9Q5GUPB_dlT0xgokQCAkSiLKTM27b5iqvTv99ek-3d-gBVNzAHJUEzAF2AYDoFCipawoY1KXKUNShrhHoklJQxoNJUFScM1Mp7cUiHPCdMloSzTASKEjaST99VhDa2gOJ_bYHhmjsmqxg3C_o0nB9BtIqvpoyjPKqeqSB2VYDvNcO3617iWIMYPRvFCc8tyoSfXgSBo97pXx_zBD3UWpDjiDnZ5uUUMRV3q-NeqWi_xP8mW8sfTVP4l6PoIjxzD1UfDTdKZj-wJ-BuCGOiZQH-tymuJL-HqX6-fMj1uhqqA7c3xSaTQ_iJmXqKTbWM3qZsF2V11hRAy8vi3iaCPtckUy3E4sGkf-7HrNrtmLFJNFQwSN2TYPLL_xk2LnbytlVqYXQy974vyer-5zduiK43En0DlaCy9yyydxy3dvCxd_I_EVqkvgbPbuYr-MornzeRabfVq4y9M6qE_wvqvCfXCpq-WYvckcfsDAHT-O1k5lOkR8hK4EP_8A6LakCg`
-- **신화 `에사도라의 넘실거리는 카메오`(156%[x]) 적용 시 바뀔 부분 (단축키 1~4·좌/우클릭 유지)**:
+- **아래 01:59 변경안은 시즌16 노드/세트 손실 검증 전 초안이며 폐기됨. 아래 ChatGPT 정정 및 ESADORA_SKILL_REVIEW_2026-12-21.md를 따른다.**
+- ~~신화 에사도라 적용 시 바뀔 부분 (이전 초안·적용금지)~~:
   1. 핵심 지속 효과: 기존(`비르의 숙련` 등) → **`넘치는 에너지`**
   2. 구상 번개 하위 갈래: **`마법사의 구상 번개`** (4회 적중 시 짜릿한 에너지 생성)
   3. 감전/숙련 패시브: **`전하 방출 3/3`** + **`원기의 도관 3/3`** (미투자 시 포인트 이동)
   4. 영물 부적: 목걸이 `탈 라샤 +1` 손실 보완 위해 `날뛰는 번개의 포바` → 창고 `삼중의 포바`로 교체해 `탈 라샤 5/5` 유지.
 - **참고 도표**: `AIMemory/evidence/skill_tree_esadora_crackling_guide.png`
+
+
+### 2026-12-21 · ChatGPT — IB1 실데이터 검증 및 에사도라 최소 변경안
+- 검토 시작 master: 3921e01fa4c9c282cf7a4a7af7c64bb17a1b1f7c. 두 문서와 원본 에사도라 JPG를 직접 확인.
+- IB1 외부 포맷(version byte 1 + zlib + JSON), 내부 payload(version byte 2 + zlib + JSON)를 정상 디코딩. season16/live, dataVersion 3.3.1.74542-2jkvd6ad, 36노드, 총83점. 빌더 코드가 실제 게임 투자와 동일하다는 사용자 제공 전제이며 게임 메모리 검증 아님.
+- **이전 01:59 변경안 정정**: 비르의 숙련→넘치는 에너지, 마법사의 구상 번개, 전하 방출3/3·원기의 도관3/3은 현재 코드/시즌16 실시간 빌더의 노드 체계와 맞지 않는다. 이 지시를 따라 환불/재투자하지 않는다.
+- 실제 최소 시험안: 구상 번개 하위 **피해 보너스**(sorcerer::skill-1119, 적3마리 이하 적중 시 피해30% 증가) 1→0, 같은 선택 갈래의 **짜릿한 에너지**(skill-1118, 구상 번개가 사라질 때3개 생성) 0→1. 서로 배타적임을 편집 빌더에서 확인. 나머지35노드 그대로, 총83/83 유지. **공전1122·다중 투사체1120 유지**. 최적/강화 확정이 아니라 에사도라 작동을 위한 최소 변경 시험안이다.
+- 본체 직접 투자(장비등급 제외): 순간이동1, 얼음갑옷15, 화염보호막6, 구상번개15, 히드라1, 불안정한전류15; 보조 눈보라1·운석낙하1·화염벽1 유지. 강화노드 기존 유지. 요청 단축키1/2/3/4/좌클릭/우클릭 그대로.
+- **에사도라 원본**: 선조 신화900, 모든저항230, 지능180, 처치마나2, 공속10%, 물리저항2800. 짜릿한 에너지 방출속도가 공속에 따라 증가, **짜릿한 에너지 피해156%[x]**, 짜릿한 에너지 적중마다25% 확률 무작위 재감1초. 구상번개 전체 피해156% 증가가 아님.
+- 기존 목걸이 교체 손실: 핵심+3 및 모든기술+4(구상번개 합계+7), 극피계수x49%, 자소감12.9%, 지속되는위상55.5%[x], 탈라샤+1 등. +4는 +7에 포함됨. 실제 재감/생존/마나 툴팁은 장착후 확인 필요. 기존 목걸이 보존.
+- **세트 손실 추가 정정**: 현재 별없는하늘반지 착용으로 케인+1 반지 없음. 에사도라로 탈라샤5→4. 날뛰는번개의포바→삼중의포바 교체 시 탈라샤5 회복하지만 케인2→1이 되어 케인2세트가 꺼짐. 탈라샤5+케인2 동시유지가 아님. 삼중의린타 감전+3 유지. 두 목걸이/부적 조합 실전 우열은 미측정.
+- 실제 장비교체·게임 내 스킬변경·매크로변경은 수행하지 않음. 에사도라를 현 구상번개의 무조건 상위템으로 판정하지 않는다.
+- 근거: 원본 evidence/amulet_esadora_mythic_156_2026-12-21.jpg, 사용자 IB1 코드 및 InfinityBuilds season16 live skills 툴팁/편집검증.
