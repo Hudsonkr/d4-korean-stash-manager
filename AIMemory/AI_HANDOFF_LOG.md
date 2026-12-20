@@ -833,3 +833,8 @@
 - **작업 내용**: 향후 스크린샷 평가 시 구상 번개 외에 `케인 5/5` 부적(`페르·베루·믈로르`), `연쇄 번개`(`축 도관`), `화염구/운석`(`광채의 장갑`·`끝없는 분노의 지팡이`·`별똥별의 관`·`방화+3` 부적)를 반드시 챙기도록 주의사항을 `BALL_LIGHTNING_BUILD_PROFILE.md`·`ITEM_INVENTORY_LOG.md`에 기록 후 GitHub `master` 푸시
 - **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-20 17:48 KST · Antigravity — `하바칼바의 가마솥` 방화 빌드용 보관 규칙 등록 및 `가마솥의 포바` 평가
+- **작업 내용**: `charm_cauldron_poba_850_2026-12-20.jpg` 저장, `하바칼바의 가마솥` 세트가 화염구/운석 빌드 핵심임을 확인해 `BALL_LIGHTNING_BUILD_PROFILE.md`·`ITEM_INVENTORY_LOG.md` 보관 주의사항에 추가 후 GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/charm_cauldron_poba_850_2026-12-20.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
