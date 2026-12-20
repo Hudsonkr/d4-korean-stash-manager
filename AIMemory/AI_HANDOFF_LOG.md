@@ -828,3 +828,8 @@
 - **작업 내용**: 향후 업로드되는 `날뛰는 번개(케인)` 부적 스크린샷을 기준으로 `5/5` 세팅 준비(확보 완료 `포바·린타`, 교체 대기 `페르`, 미확보 `베루·믈로르`) 및 보관/분해 판정 기준을 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록 후 GitHub `master` 반영
 - **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: `날뛰는 번개의 페르 · 베루 · 믈로르` 유효 부적 파밍 및 5/5 전환
+
+### 2026-12-20 16:37 KST · Antigravity — 케인 5/5 · 연쇄 번개 · 화염구/운석 빌드 파밍 보관 주의사항 등록
+- **작업 내용**: 향후 스크린샷 평가 시 구상 번개 외에 `케인 5/5` 부적(`페르·베루·믈로르`), `연쇄 번개`(`축 도관`), `화염구/운석`(`광채의 장갑`·`끝없는 분노의 지팡이`·`별똥별의 관`·`방화+3` 부적)를 반드시 챙기도록 주의사항을 `BALL_LIGHTNING_BUILD_PROFILE.md`·`ITEM_INVENTORY_LOG.md`에 기록 후 GitHub `master` 푸시
+- **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
