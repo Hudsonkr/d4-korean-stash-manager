@@ -555,3 +555,14 @@
    - **`녹아내린 가락지 ★`** & **`거짓된 죽음의 수의 ★`** (창고 보존)
    - **`방화 기술 +3` 부적** (`탈 라샤`·`케인` 등 선조 900 또는 고옵션 위주 선별 보관)
 - **추가 주의 (`하바칼바의 가마솥` 세트, 2026-12-20 17:48 KST)**: `화염구/운석` 등 **방화 빌드 1티어 핵심 세트** (`2세트 방화 7%[x]×15`, `5세트 과열 시 방화 200%[x]·마나재생 50%`). 따라서 **`가마솥` 부적 중 유효 옵션(`방화 기술 +3` · `최대 자원` · `올스탯` · `총 방어도/최생` · 선조 900)**이 뜨면 반드시 보관할 것!
+
+### 2026-12-21 01:59 KST — 현재 스킬 코드(`IB1.skills`) 및 `신화 에사도라(156%[x])` 전환용 기술 트리 변경점
+- **원본 스킬 코드 (`infinitybuilds.gg`)**: `ball-lightning-mekunas-ballkuna-sorcerer-tqojtUdf0y` (variant: `v-mvnog9bz-8lcx4`, 활성 36개 노드)
+- **코드 원문**:
+  `IB1.skills.AXicNY_dkqIwEIXfJddiBUGc9Q5GUPB_dlT0xgokQCAkSiLKTM27b5iqvTv99ek-3d-gBVNzAHJUEzAF2AYDoFCipawoY1KXKUNShrhHoklJQxoNJUFScM1Mp7cUiHPCdMloSzTASKEjaST99VhDa2gOJ_bYHhmjsmqxg3C_o0nB9BtIqvpoyjPKqeqSB2VYDvNcO3617iWIMYPRvFCc8tyoSfXgSBo97pXx_zBD3UWpDjiDnZ5uUUMRV3q-NeqWi_xP8mW8sfTVP4l6PoIjxzD1UfDTdKZj-wJ-BuCGOiZQH-tymuJL-HqX6-fMj1uhqqA7c3xSaTQ_iJmXqKTbWM3qZsF2V11hRAy8vi3iaCPtckUy3E4sGkf-7HrNrtmLFJNFQwSN2TYPLL_xk2LnbytlVqYXQy974vyer-5zduiK43En0DlaCy9yyydxy3dvCxd_I_EVqkvgbPbuYr-MornzeRabfVq4y9M6qE_wvqvCfXCpq-WYvckcfsDAHT-O1k5lOkR8hK4EP_8A6LakCg`
+- **신화 `에사도라의 넘실거리는 카메오`(156%[x]) 적용 시 바뀔 부분 (단축키 1~4·좌/우클릭 유지)**:
+  1. 핵심 지속 효과: 기존(`비르의 숙련` 등) → **`넘치는 에너지`**
+  2. 구상 번개 하위 갈래: **`마법사의 구상 번개`** (4회 적중 시 짜릿한 에너지 생성)
+  3. 감전/숙련 패시브: **`전하 방출 3/3`** + **`원기의 도관 3/3`** (미투자 시 포인트 이동)
+  4. 영물 부적: 목걸이 `탈 라샤 +1` 손실 보완 위해 `날뛰는 번개의 포바` → 창고 `삼중의 포바`로 교체해 `탈 라샤 5/5` 유지.
+- **참고 도표**: `AIMemory/evidence/skill_tree_esadora_crackling_guide.png`

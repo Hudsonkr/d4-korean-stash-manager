@@ -843,3 +843,8 @@
 - **작업 내용**: `amulet_esadora_mythic_156_2026-12-21.jpg` 저장, 짜릿한 에너지/연쇄 번개 빌드 종결 신화 목걸이(`156%[x]` 올맥스) **창고 필수 보관**(기존 일반 에사도라 대체) 판정을 `ITEM_INVENTORY_LOG.md`에 기록 후 GitHub `master` 반영
 - **변경한 파일**: `AIMemory/evidence/amulet_esadora_mythic_156_2026-12-21.jpg`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-21 01:59 KST · Antigravity — 현재 스킬 코드(`IB1.skills`) 및 GPT 기술 트리 이미지 요청 프롬프트 GitHub `master` 반영
+- **작업 내용**: `IB1.skills` 코드 원문(`ball-lightning-mekunas-ballkuna-sorcerer`, `v-mvnog9bz-8lcx4`)과 `신화 에사도라(156%[x])` 기술 트리 변경점을 `BALL_LIGHTNING_BUILD_PROFILE.md`에 저장하고, ChatGPT에 바로 붙여넣을 수 있는 동기화 프롬프트를 `GPT_SYNC_PROMPT.md`에 추가 후 GitHub `master` 푸시
+- **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/GPT_SYNC_PROMPT.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: ChatGPT 기술 트리 이미지 생성 및 인게임 테스트
