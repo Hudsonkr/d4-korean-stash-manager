@@ -823,3 +823,8 @@
 - **작업 내용**: `charm_kane_poba_pyro3_850_2026-12-20.jpg` 저장, 기존 선조 900(생명력 +7%) 유지 및 신규 850(방화 +3) 분해 판정을 `ITEM_INVENTORY_LOG.md`에 기록 후 GitHub `master` 반영
 - **변경한 파일**: `AIMemory/evidence/charm_kane_poba_pyro3_850_2026-12-20.jpg`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-20 16:31 KST · Antigravity — `케인 5/5 + 탈 라샤 2/5` 전환 준비 및 부적 보관 기준 수립
+- **작업 내용**: 향후 업로드되는 `날뛰는 번개(케인)` 부적 스크린샷을 기준으로 `5/5` 세팅 준비(확보 완료 `포바·린타`, 교체 대기 `페르`, 미확보 `베루·믈로르`) 및 보관/분해 판정 기준을 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록 후 GitHub `master` 반영
+- **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: `날뛰는 번개의 페르 · 베루 · 믈로르` 유효 부적 파밍 및 5/5 전환
