@@ -773,3 +773,8 @@
 - **작업 내용**: `ring_starless_skies_q25_2026-12-20.jpg` 저장, 품질 25·공속 +17.5%·담금질 재감 7.5%·보석 +375 완성 확인 및 변성 가능 판정을 `BALL_LIGHTNING_BUILD_PROFILE.md`·`ITEM_INVENTORY_LOG.md`에 반영 후 GitHub `master` 푸시
 - **변경한 파일**: `AIMemory/evidence/ring_starless_skies_q25_2026-12-20.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 변성 결과 및 장착 후 4개 스킬 쿨타임 확인
+
+### 2026-12-20 13:52 KST · Antigravity — 세트 정보 최신 업데이트 (`탈 라샤 5/5 + 케인 2/5 + 별반지`)
+- **작업 내용**: `charm_kane_2of5_starless_2026-12-20.jpg` 저장, `BALL_LIGHTNING_BUILD_PROFILE.md` 상단 기준·문장 스왑·부적 세트(`탈 라샤 5/5` 유지, `케인 2/5` 전환) 정본을 최신 상태로 업데이트 후 GitHub `master` 푸시
+- **변경한 파일**: `AIMemory/evidence/charm_kane_2of5_starless_2026-12-20.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: `별 없는 하늘의 반지` 변성 결과 확인
