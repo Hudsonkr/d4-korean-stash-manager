@@ -788,3 +788,8 @@
 - **작업 내용**: `별 없는 하늘의 반지`(품질 32·재감 7.9%) 장착 후 4개 스킬 쿨타임 단축(`6.02 / 9.63 / 9.63 / 60.16`) 확인 및 매크로 간격 유지 판정을 `BALL_LIGHTNING_BUILD_PROFILE.md`에 기록 후 GitHub `master` 반영
 - **변경한 파일**: `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-20 14:35 KST · Antigravity — 신화 `폭풍뿔의 공격 ★` (**130%[x] 맥스 · ★극피 x31%**) 획득 및 세팅 순서 안내
+- **작업 내용**: `focus_stormhorn_mythic_130_2026-12-20.jpg` 저장, 신화 `폭풍뿔(130%[x])`의 강화 순서(마법부여 극확 → 담금질 공속 → 품질 25/구상 번개 명품화 → 홈/토파즈 → 변성)를 `ITEM_INVENTORY_LOG.md`에 기록 후 GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/focus_stormhorn_mythic_130_2026-12-20.jpg`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 풀세팅·변성 후 최종 비교 및 장착 확인
