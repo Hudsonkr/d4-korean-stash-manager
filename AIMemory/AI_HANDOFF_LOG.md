@@ -838,3 +838,8 @@
 - **작업 내용**: `charm_cauldron_poba_850_2026-12-20.jpg` 저장, `하바칼바의 가마솥` 세트가 화염구/운석 빌드 핵심임을 확인해 `BALL_LIGHTNING_BUILD_PROFILE.md`·`ITEM_INVENTORY_LOG.md` 보관 주의사항에 추가 후 GitHub `master` 반영
 - **변경한 파일**: `AIMemory/evidence/charm_cauldron_poba_850_2026-12-20.jpg`, `AIMemory/BALL_LIGHTNING_BUILD_PROFILE.md`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
 - **미완료 작업**: 없음
+
+### 2026-12-21 01:42 KST · Antigravity — 신화 `에사도라의 넘실거리는 카메오` (156%[x] 올맥스) 획득 및 필수 보관 판정
+- **작업 내용**: `amulet_esadora_mythic_156_2026-12-21.jpg` 저장, 짜릿한 에너지/연쇄 번개 빌드 종결 신화 목걸이(`156%[x]` 올맥스) **창고 필수 보관**(기존 일반 에사도라 대체) 판정을 `ITEM_INVENTORY_LOG.md`에 기록 후 GitHub `master` 반영
+- **변경한 파일**: `AIMemory/evidence/amulet_esadora_mythic_156_2026-12-21.jpg`, `AIMemory/ITEM_INVENTORY_LOG.md`, `AIMemory/AI_HANDOFF_LOG.md`
+- **미완료 작업**: 없음
