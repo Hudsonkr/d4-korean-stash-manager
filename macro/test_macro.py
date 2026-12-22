@@ -123,6 +123,33 @@ class MacroSafetyAndLogTests(unittest.TestCase):
         self.assertIn("로그 절단 여부: `YES", summary_txt)
         self.assertIn("OS 입력 전송 완료 시각 기준", summary_txt)
 
+    def test_enchant_preset_auto_toggles_evade(self):
+        from unittest import mock
+        import tkinter as tk
+        root = tk.Tk()
+        root.withdraw()
+        try:
+            app = main.MacroGUI.__new__(main.MacroGUI)
+            app.root = root
+            app._closing = False
+            app.config_path = os.path.join(self.tmp_dir, "config.json")
+            app.config = dict(main.DEFAULT_CONFIG)
+            app.engine = mock.MagicMock()
+            app.engine.is_running.return_value = False
+            app.engine.logger = mock.MagicMock()
+            app.engine.logger.last_error = ""
+            app._build_variables()
+
+            app.var_use_enchant_ball_teleport.set(True)
+            self.assertFalse(app.var_use_enchant_ball_hydra.get())
+            self.assertFalse(app.var_use_evade.get())
+
+            app.var_use_enchant_ball_hydra.set(True)
+            self.assertFalse(app.var_use_enchant_ball_teleport.get())
+            self.assertTrue(app.var_use_evade.get())
+        finally:
+            root.destroy()
+
 
 if __name__ == "__main__":
     unittest.main()
