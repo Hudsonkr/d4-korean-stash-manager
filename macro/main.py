@@ -71,6 +71,7 @@ DEFAULT_CONFIG = {
     "loot_common": False,
     "loot_affix_only": False,
     "loot_auto_combat": False,
+    "loot_w_hotkey": True,
     "auto_optimize_system": True,
 }
 
@@ -1823,6 +1824,7 @@ class MacroGUI:
         self.var_loot_common = tk.BooleanVar(value=self.config["loot_common"])
         self.var_loot_affix_only = tk.BooleanVar(value=self.config["loot_affix_only"])
         self.var_loot_auto_combat = tk.BooleanVar(value=self.config["loot_auto_combat"])
+        self.var_loot_w_hotkey = tk.BooleanVar(value=self.config["loot_w_hotkey"])
 
         self.var_int_blizzard = tk.StringVar(value=f"{self.config['interval_blizzard']}")
         self.var_int_ball = tk.StringVar(value=f"{self.config['interval_ball']}")
@@ -1868,6 +1870,7 @@ class MacroGUI:
             self.var_loot_common,
             self.var_loot_affix_only,
             self.var_loot_auto_combat,
+            self.var_loot_w_hotkey,
         ):
             var.trace_add("write", self._on_option_changed)
 
@@ -2267,8 +2270,13 @@ class MacroGUI:
         loot_auto_row.pack(fill="x", pady=(0, 4))
         self._create_checkbox(
             loot_auto_row,
-            "전투 중 자동 줍기 (F5 실행 중 상시 감시 · 변경 즉시 기억)",
+            "전투 중 자동 줍기 (F5 상시 감시)",
             self.var_loot_auto_combat,
+        ).pack(side="left", padx=(0, 10))
+        self._create_checkbox(
+            loot_auto_row,
+            "W키 단축키 사용",
+            self.var_loot_w_hotkey,
         ).pack(side="left")
 
         loot_grid = tk.Frame(loot_card, bg=self.BG_CARD)
@@ -2659,6 +2667,7 @@ class MacroGUI:
         self.config["loot_common"] = self.var_loot_common.get()
         self.config["loot_affix_only"] = self.var_loot_affix_only.get()
         self.config["loot_auto_combat"] = self.var_loot_auto_combat.get()
+        self.config["loot_w_hotkey"] = self.var_loot_w_hotkey.get()
         self.engine.update_config(self.config)
         save_config(self.config_path, self.config)
 
@@ -2736,6 +2745,8 @@ class MacroGUI:
                 self._last_f12_time = now
                 self.root.after(0, self.on_stop)
             elif vk == 0x57:  # W (한글 IME 'ㅈ' 포함, 디아블로 창 활성 + 조합키 미입력 시)
+                if not self.config.get("loot_w_hotkey", True):
+                    return
                 if _has_modifier_down():
                     return
                 if not self.looter.is_running() and not MacroEngine._is_diablo_foreground():
