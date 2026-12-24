@@ -975,15 +975,15 @@ class MacroEngine:
                     return
                 last_ball = time.monotonic()
 
-            if cfg["use_teleport"] and (now - last_teleport >= 5.30):
+            if cfg["use_teleport"] and (now - last_teleport >= 5.65):
                 if not self.press_key("1", my_session):
                     return
                 last_teleport = time.monotonic()
-            if cfg.get("use_ball_flame", True) and (now - last_flame >= 8.50):
+            if cfg.get("use_ball_flame", True) and (now - last_flame >= 9.00):
                 if not self.press_key("3", my_session):
                     return
                 last_flame = time.monotonic()
-            if cfg["use_ice_armor"] and (now - last_ice >= 8.50):
+            if cfg["use_ice_armor"] and (now - last_ice >= 9.00):
                 if not self.press_key("2", my_session):
                     return
                 last_ice = time.monotonic()
