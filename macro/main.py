@@ -50,6 +50,7 @@ DEFAULT_CONFIG = {
     "use_diag_log": True,
     "interval_blizzard": 0.30,
     "interval_ball": 0.25,
+    "interval_hydra": 0.5,
     "interval_evade": 1.6,
     "interval_telpo": 0.55,
     "use_meteor": False,
@@ -976,19 +977,20 @@ class MacroEngine:
                     return
                 last_ball = time.monotonic()
 
-            if cfg["use_teleport"] and (now - last_teleport >= 5.65):
+            if cfg["use_teleport"] and (now - last_teleport >= 5.50):
                 if not self.press_key("1", my_session):
                     return
                 last_teleport = time.monotonic()
-            if cfg.get("use_ball_flame", True) and (now - last_flame >= 9.00):
+            if cfg.get("use_ball_flame", True) and (now - last_flame >= 8.75):
                 if not self.press_key("3", my_session):
                     return
                 last_flame = time.monotonic()
-            if cfg["use_ice_armor"] and (now - last_ice >= 9.00):
+            if cfg["use_ice_armor"] and (now - last_ice >= 8.75):
                 if not self.press_key("2", my_session):
                     return
                 last_ice = time.monotonic()
-            if cfg["use_hydra"] and (now - last_hydra >= 7.0):
+            hydra_iv = float(cfg.get("interval_hydra", 0.5))
+            if cfg["use_hydra"] and (now - last_hydra >= hydra_iv):
                 if not self.click_mouse(mouse.Button.left, my_session):
                     return
                 last_hydra = time.monotonic()
@@ -1828,6 +1830,7 @@ class MacroGUI:
 
         self.var_int_blizzard = tk.StringVar(value=f"{self.config['interval_blizzard']}")
         self.var_int_ball = tk.StringVar(value=f"{self.config['interval_ball']}")
+        self.var_int_hydra = tk.StringVar(value=f"{self.config['interval_hydra']}")
         self.var_int_evade = tk.StringVar(value=f"{self.config['interval_evade']}")
         self.var_int_telpo = tk.StringVar(value=f"{self.config['interval_telpo']}")
         self.var_meteor_cps = tk.StringVar(value=f"{self.config['meteor_cps']}")
@@ -1877,6 +1880,7 @@ class MacroGUI:
         for var in (
             self.var_int_blizzard,
             self.var_int_ball,
+            self.var_int_hydra,
             self.var_int_evade,
             self.var_int_telpo,
             self.var_meteor_cps,
@@ -2078,21 +2082,21 @@ class MacroGUI:
         )
         self._add_fixed_row(
             ball_card,
-            "1번 키: 순간이동 (방화 · 5.30초 · 해제 시 수동)",
+            "1번 키: 순간이동 (방화 · 5.50초 · 해제 시 수동)",
             self.var_use_teleport,
-            "수동 기본 (쿨 5.28초)",
+            "수동 기본 (쿨 5.45초)",
         )
         self._add_fixed_row(
             ball_card,
-            "2번 키: 얼음 갑옷 (서리 · 8.50초)",
+            "2번 키: 얼음 갑옷 (서리 · 8.75초)",
             self.var_use_ice_armor,
-            "8.50초 (쿨 8.45초)",
+            "8.75초 (쿨 8.72초)",
         )
         self._add_fixed_row(
             ball_card,
-            "3번 키: 화염 보호막 (감전 · 8.50초)",
+            "3번 키: 화염 보호막 (감전 · 8.75초)",
             self.var_use_ball_flame,
-            "8.50초 (쿨 8.45초)",
+            "8.75초 (쿨 8.72초)",
         )
         self._add_editable_row(
             ball_card,
@@ -2100,17 +2104,17 @@ class MacroGUI:
             self.var_use_blizzard,
             self.var_int_ball,
         )
-        self._add_fixed_row(
+        self._add_editable_row(
             ball_card,
-            "좌클릭: 히드라 (서리 · 7.0초)",
+            "좌클릭: 히드라 (서리 · 기본 0.5초)",
             self.var_use_hydra,
-            "7.0초 간격",
+            self.var_int_hydra,
         )
         self._add_fixed_row(
             ball_card,
             "우클릭: 불안정한 전류 (감전 · 7.0초 시도)",
             self.var_use_unstable,
-            "쿨 52.83초",
+            "쿨 54.49초",
         )
         self._add_fixed_row(
             ball_card,
@@ -2688,6 +2692,7 @@ class MacroGUI:
         pairs = (
             (self.var_int_blizzard, "interval_blizzard"),
             (self.var_int_ball, "interval_ball"),
+            (self.var_int_hydra, "interval_hydra"),
             (self.var_int_evade, "interval_evade"),
             (self.var_int_telpo, "interval_telpo"),
             (self.var_meteor_cps, "meteor_cps"),
@@ -2709,6 +2714,7 @@ class MacroGUI:
         for v, k in (
             (self.var_int_blizzard, "interval_blizzard"),
             (self.var_int_ball, "interval_ball"),
+            (self.var_int_hydra, "interval_hydra"),
             (self.var_int_evade, "interval_evade"),
             (self.var_int_telpo, "interval_telpo"),
             (self.var_meteor_cps, "meteor_cps"),
