@@ -1012,7 +1012,7 @@ class MacroEngine:
         """Auto Click 방식 공통 루프(체크된 키를 Click/s 속도로 단순 반복 입력)."""
         while self.is_session_active(my_session):
             cfg = self.get_config_snapshot()
-            self.release_force_move()
+            self._sync_force_move(bool(cfg.get("use_force_move", False)))
             cps = max(0.5, min(20.0, float(cfg.get(f"{prefix}_cps", 4.0))))
             cycle_delay = 1.0 / cps
 
@@ -2533,6 +2533,12 @@ class MacroGUI:
             bg=self.BG_CARD,
         ).pack(side="left")
 
+        self._add_fixed_row(
+            parent_card,
+            "강제 이동 (= 키 자동 홀드 · 정지 시 즉시 해제)",
+            self.var_use_force_move,
+            "마우스 방향 전진",
+        )
         self._add_fixed_row(
             parent_card,
             "효과음 알림 (시작 높은음 / 정지 낮은음)",
