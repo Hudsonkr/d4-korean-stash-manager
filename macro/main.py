@@ -163,8 +163,8 @@ KST_TZ = datetime.timezone(datetime.timedelta(hours=9))
 
 SKILL_META_BALL = {
     "1": ("순간이동", "방화", 2000),
-    "2": ("얼음 갑옷", "서리", 8750),
-    "3": ("화염 보호막", "감전", 8750),
+    "2": ("얼음 갑옷", "서리", 9750),
+    "3": ("화염 보호막", "감전", 9750),
     "4": ("구상 번개", "감전", None),
     "Button.left": ("히드라", "서리", 1500),
     "Button.right": ("불안정한 전류", "감전", 7000),
@@ -983,11 +983,11 @@ class MacroEngine:
                 if not self.press_key("1", my_session):
                     return
                 last_teleport = time.monotonic()
-            if cfg.get("use_ball_flame", True) and (now - last_flame >= 8.75):
+            if cfg.get("use_ball_flame", True) and (now - last_flame >= 9.75):
                 if not self.press_key("3", my_session):
                     return
                 last_flame = time.monotonic()
-            if cfg["use_ice_armor"] and (now - last_ice >= 8.75):
+            if cfg["use_ice_armor"] and (now - last_ice >= 9.75):
                 if not self.press_key("2", my_session):
                     return
                 last_ice = time.monotonic()
@@ -2092,15 +2092,15 @@ class MacroGUI:
         )
         self._add_fixed_row(
             ball_card,
-            "2번 키: 얼음 갑옷 (서리 · 8.75초)",
+            "2번 키: 얼음 갑옷 (서리 · 9.75초)",
             self.var_use_ice_armor,
-            "8.75초 (쿨 8.72초)",
+            "9.75초 (쿨 9.70초)",
         )
         self._add_fixed_row(
             ball_card,
-            "3번 키: 화염 보호막 (감전 · 8.75초)",
+            "3번 키: 화염 보호막 (감전 · 9.75초)",
             self.var_use_ball_flame,
-            "8.75초 (쿨 8.72초)",
+            "9.75초 (쿨 9.70초)",
         )
         self._add_editable_row(
             ball_card,
@@ -2118,7 +2118,7 @@ class MacroGUI:
             ball_card,
             "우클릭: 불안정한 전류 (감전 · 7.0초 시도)",
             self.var_use_unstable,
-            "쿨 54.49초",
+            "쿨 60.64초",
         )
         self._add_fixed_row(
             ball_card,
