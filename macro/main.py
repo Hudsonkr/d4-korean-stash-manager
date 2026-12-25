@@ -49,9 +49,10 @@ DEFAULT_CONFIG = {
     "use_sound": True,
     "use_diag_log": True,
     "interval_blizzard": 0.30,
-    "interval_ball": 0.25,
-    "interval_hydra": 0.5,
-    "interval_evade": 1.6,
+    "interval_ball": 0.18,
+    "interval_ball_teleport": 2.0,
+    "interval_hydra": 1.5,
+    "interval_evade": 1.2,
     "interval_telpo": 0.55,
     "use_meteor": False,
     "meteor_teleport_mode": "auto",
@@ -161,11 +162,11 @@ def save_config(config_path: str, cfg: dict) -> None:
 KST_TZ = datetime.timezone(datetime.timedelta(hours=9))
 
 SKILL_META_BALL = {
-    "1": ("순간이동", "방화", 5500),
+    "1": ("순간이동", "방화", 2000),
     "2": ("얼음 갑옷", "서리", 8750),
     "3": ("화염 보호막", "감전", 8750),
     "4": ("구상 번개", "감전", None),
-    "Button.left": ("히드라", "서리", 500),
+    "Button.left": ("히드라", "서리", 1500),
     "Button.right": ("불안정한 전류", "감전", 7000),
     "Key.space": ("피하기", "기동력", None),
 }
@@ -977,7 +978,8 @@ class MacroEngine:
                     return
                 last_ball = time.monotonic()
 
-            if cfg["use_teleport"] and (now - last_teleport >= 5.50):
+            ball_tp_iv = float(cfg.get("interval_ball_teleport", 2.0))
+            if cfg["use_teleport"] and (now - last_teleport >= ball_tp_iv):
                 if not self.press_key("1", my_session):
                     return
                 last_teleport = time.monotonic()
@@ -1830,6 +1832,7 @@ class MacroGUI:
 
         self.var_int_blizzard = tk.StringVar(value=f"{self.config['interval_blizzard']}")
         self.var_int_ball = tk.StringVar(value=f"{self.config['interval_ball']}")
+        self.var_int_ball_tp = tk.StringVar(value=f"{self.config['interval_ball_teleport']}")
         self.var_int_hydra = tk.StringVar(value=f"{self.config['interval_hydra']}")
         self.var_int_evade = tk.StringVar(value=f"{self.config['interval_evade']}")
         self.var_int_telpo = tk.StringVar(value=f"{self.config['interval_telpo']}")
@@ -1880,6 +1883,7 @@ class MacroGUI:
         for var in (
             self.var_int_blizzard,
             self.var_int_ball,
+            self.var_int_ball_tp,
             self.var_int_hydra,
             self.var_int_evade,
             self.var_int_telpo,
@@ -2080,11 +2084,11 @@ class MacroGUI:
             self.var_use_ball_lightning,
             "구상번개 전용",
         )
-        self._add_fixed_row(
+        self._add_editable_row(
             ball_card,
-            "1번 키: 순간이동 (방화 · 5.50초 · 해제 시 수동)",
+            "1번 키: 순간이동 (방화 · 기본 2.0초 · 해제 시 수동)",
             self.var_use_teleport,
-            "자동 기본 (쿨 5.45초)",
+            self.var_int_ball_tp,
         )
         self._add_fixed_row(
             ball_card,
@@ -2100,13 +2104,13 @@ class MacroGUI:
         )
         self._add_editable_row(
             ball_card,
-            "4번 키: 구상 번개 (주력 · 0.25초=초당4회)",
+            "4번 키: 구상 번개 (주력 · 기본 0.18초)",
             self.var_use_blizzard,
             self.var_int_ball,
         )
         self._add_editable_row(
             ball_card,
-            "좌클릭: 히드라 (서리 · 기본 0.5초)",
+            "좌클릭: 히드라 (서리 · 기본 1.5초)",
             self.var_use_hydra,
             self.var_int_hydra,
         )
@@ -2692,6 +2696,7 @@ class MacroGUI:
         pairs = (
             (self.var_int_blizzard, "interval_blizzard"),
             (self.var_int_ball, "interval_ball"),
+            (self.var_int_ball_tp, "interval_ball_teleport"),
             (self.var_int_hydra, "interval_hydra"),
             (self.var_int_evade, "interval_evade"),
             (self.var_int_telpo, "interval_telpo"),
@@ -2714,6 +2719,7 @@ class MacroGUI:
         for v, k in (
             (self.var_int_blizzard, "interval_blizzard"),
             (self.var_int_ball, "interval_ball"),
+            (self.var_int_ball_tp, "interval_ball_teleport"),
             (self.var_int_hydra, "interval_hydra"),
             (self.var_int_evade, "interval_evade"),
             (self.var_int_telpo, "interval_telpo"),
