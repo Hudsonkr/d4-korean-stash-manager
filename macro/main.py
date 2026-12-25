@@ -41,7 +41,7 @@ DEFAULT_CONFIG = {
     "use_enchant_ball_teleport": False,
     "use_force_move": True,
     "use_blizzard": True,
-    "use_teleport": False,
+    "use_teleport": True,
     "use_evade": True,
     "use_ice_armor": True,
     "use_unstable": True,
@@ -54,11 +54,11 @@ DEFAULT_CONFIG = {
     "interval_evade": 1.6,
     "interval_telpo": 0.55,
     "use_meteor": False,
-    "meteor_teleport_mode": "manual",
+    "meteor_teleport_mode": "auto",
     "meteor_cps": 4.0,
     "meteor_use_left": True,
     "meteor_use_right": True,
-    "meteor_use_1": False,
+    "meteor_use_1": True,
     "meteor_use_2": True,
     "meteor_use_3": True,
     "meteor_use_4": True,
@@ -161,11 +161,11 @@ def save_config(config_path: str, cfg: dict) -> None:
 KST_TZ = datetime.timezone(datetime.timedelta(hours=9))
 
 SKILL_META_BALL = {
-    "1": ("순간이동", "방화", 5300),
-    "2": ("얼음 갑옷", "서리", 8500),
-    "3": ("화염 보호막", "감전", 8500),
+    "1": ("순간이동", "방화", 5500),
+    "2": ("얼음 갑옷", "서리", 8750),
+    "3": ("화염 보호막", "감전", 8750),
     "4": ("구상 번개", "감전", None),
-    "Button.left": ("히드라", "서리", 7000),
+    "Button.left": ("히드라", "서리", 500),
     "Button.right": ("불안정한 전류", "감전", 7000),
     "Key.space": ("피하기", "기동력", None),
 }
@@ -2084,7 +2084,7 @@ class MacroGUI:
             ball_card,
             "1번 키: 순간이동 (방화 · 5.50초 · 해제 시 수동)",
             self.var_use_teleport,
-            "수동 기본 (쿨 5.45초)",
+            "자동 기본 (쿨 5.45초)",
         )
         self._add_fixed_row(
             ball_card,
@@ -2608,7 +2608,7 @@ class MacroGUI:
                     self.var_use_manual_telpo.set(False)
                     self.var_use_walk_mode.set(False)
                     new_rush = new_manual = new_walk = False
-                    self.var_use_teleport.set(False)
+                    self.var_use_teleport.set(True)
                     self.var_use_evade.set(True)
                 elif not new_rush and not new_manual and not new_walk and not new_ball:
                     self.var_use_teleport.set(True)
